@@ -82,7 +82,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         {
             id = User.FindFirstValue("id"),
             email = User.FindFirstValue("email") ?? User.FindFirstValue(ClaimTypes.Email),
-        firstName = User.FindFirstValue("firstName"),
+            firstName = User.FindFirstValue("firstName"),
             lastName = User.FindFirstValue("lastName"),
             image = User.FindFirstValue("image"),
             createdAt = User.FindFirstValue("createdAt"),

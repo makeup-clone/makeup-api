@@ -30,6 +30,8 @@ builder.Services.AddScoped<ICookieService, CookieService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 
+builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("Smtp"));
+
 builder.Services.AddSingleton<CategoryMapper>();
 builder.Services.AddSingleton<UserMapper>();
 
