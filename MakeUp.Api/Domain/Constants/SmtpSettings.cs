@@ -11,4 +11,3 @@ public sealed class SmtpSettings
     public string FromEmail { get; init; } = string.Empty;
     public string FromName { get; init; } = string.Empty;
 }
-}
