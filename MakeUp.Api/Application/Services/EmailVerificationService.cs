@@ -26,10 +26,10 @@ public class EmailVerificationService(
         var code = await verificationCodeService.GenerateAsync(
             user.Id,
             VerificationPurpose.EmailConfirmation,
-            TimeSpan.FromMinutes(EmailConfiguration.ExpiresInMinutes),
+            TimeSpan.FromMinutes(CodeConfiguration.ExpiresInMinutes),
             cancellationToken);
 
-        var htmlBody = emailTemplateService.BuildEmailConfirmationHtml(code, EmailConfiguration.ExpiresInMinutes);
+        var htmlBody = emailTemplateService.BuildEmailConfirmationHtml(code, CodeConfiguration.ExpiresInMinutes);
 
         await emailService.SendAsync(
             user.Email!,
@@ -58,7 +58,7 @@ public class EmailVerificationService(
             user.Id,
             VerificationPurpose.EmailConfirmation,
             code,
-            5,
+            CodeConfiguration.MaxCountAttempts,
             cancellationToken);
 
         if (!isValid)
