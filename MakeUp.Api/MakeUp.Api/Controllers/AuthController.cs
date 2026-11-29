@@ -7,12 +7,12 @@ using System.Security.Claims;
 
 namespace MakeUp.Api.Controllers;
 
-[Route("api/auth/[action]")]
+[Route("api/auth/")]
 [ApiController]
 public class AuthController(IAuthService authService, ICookieService cookieService) : ControllerBase
 {
 
-    [HttpPost]
+    [HttpPost("register")]
     public async Task<IActionResult> Register([FromForm] RegisterModel model, CancellationToken cancellationToken)
     {
         try
@@ -28,7 +28,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
 
     }
 
-    [HttpPost]
+    [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginModel model, CancellationToken cancellationToken)
     {
         try
@@ -43,7 +43,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         }
     }
 
-    [HttpPost]
+    [HttpPost("logout")]
     public async Task<IActionResult> Logout(CancellationToken cancellationToken)
     {
         var refreshToken = Request.Cookies[CookieConstants.RefreshTokenCookieName];
@@ -53,7 +53,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         return Ok(new { message = "Успішний вихід із системи" });
     }
 
-    [HttpPost]
+    [HttpPost("google-login")]
     public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginModel model, CancellationToken cancellationToken)
     {
         try
@@ -68,7 +68,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         }
     }
 
-    [HttpGet]
+    [HttpGet("profile")]
     [Authorize]
     public async Task<IActionResult> Profile()
     {
@@ -92,7 +92,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         });
     }
 
-    [HttpPost]
+    [HttpPost("refresh")]
     public async Task<IActionResult> Refresh(CancellationToken cancellationToken)
     {
         var refreshToken = Request.Cookies[CookieConstants.RefreshTokenCookieName];
@@ -110,10 +110,36 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         }
     }
 
-    [HttpGet]
+    [HttpGet("auth-test")]
     [Authorize]
     public async Task<IActionResult> AuthTest()
     {
         return Ok(new { message = "Користувач авторизований" });
+    }
+
+    [HttpPost("reset-password/request-code")]
+    public async Task<IActionResult> RequestCode([FromBody] RequestPasswordResetCodeModel request, CancellationToken cancellationToken)
+    {
+        await authService.RequestCodeAsync(request.Email, cancellationToken);
+
+        return Ok(new
+        {
+            message = "Якщо вказана пошта зареєстрована, код для відновлення пароля надіслано."
+        });
+    }
+
+    [HttpPost("reset-password/reset")]
+    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordModel request, CancellationToken cancellationToken)
+    {
+        var isReset = await authService.ResetPasswordAsync(
+            request.Email,
+            request.Code,
+            request.NewPassword,
+            cancellationToken);
+
+        if (!isReset)
+            return BadRequest(new { message = "Невірний або прострочений код відновлення." });
+
+        return Ok(new { message = "Пароль успішно оновлено." });
     }
 }
