@@ -131,15 +131,22 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
     [HttpPost("reset-password/reset")]
     public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordModel request, CancellationToken cancellationToken)
     {
-        var isReset = await authService.ResetPasswordAsync(
-            request.Email,
-            request.Code,
-            request.NewPassword,
-            cancellationToken);
+        try
+        {
+            var isReset = await authService.ResetPasswordAsync(
+                request.Email,
+                request.Code,
+                request.NewPassword,
+                cancellationToken);
 
-        if (!isReset)
-            return BadRequest(new { message = "Невірний або прострочений код відновлення." });
+            if (!isReset)
+                return BadRequest(new { message = "Невірний або прострочений код відновлення." });
 
-        return Ok(new { message = "Пароль успішно оновлено." });
+            return Ok(new { message = "Пароль успішно оновлено." });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 }
