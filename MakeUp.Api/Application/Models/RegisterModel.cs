@@ -16,7 +16,6 @@ public class RegisterModel
     /// Прізвище
     /// </summary>
     /// <example>exampleLastName</example>
-    [Required(ErrorMessage = "Прізвище є обов'язковим")]
     public string LastName { get; set; } = string.Empty;
 
     /// <summary>

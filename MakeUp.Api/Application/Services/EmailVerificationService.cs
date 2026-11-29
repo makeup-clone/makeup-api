@@ -1,4 +1,5 @@
 ﻿using Application.Interfaces;
+using Domain.Constants;
 using Domain.Entities.Identity;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;
@@ -25,10 +26,10 @@ public class EmailVerificationService(
         var code = await verificationCodeService.GenerateAsync(
             user.Id,
             VerificationPurpose.EmailConfirmation,
-            TimeSpan.FromMinutes(15),
+            TimeSpan.FromMinutes(EmailConfiguration.ExpiresInMinutes),
             cancellationToken);
 
-        var htmlBody = emailTemplateService.BuildEmailConfirmationHtml(code, 15);
+        var htmlBody = emailTemplateService.BuildEmailConfirmationHtml(code, EmailConfiguration.ExpiresInMinutes);
 
         await emailService.SendAsync(
             user.Email!,
