@@ -11,7 +11,7 @@ namespace MakeUp.Api.Controllers;
 [ApiController]
 public class AuthController(IAuthService authService, ICookieService cookieService) : ControllerBase
 {
-    
+
     [HttpPost]
     public async Task<IActionResult> Register([FromForm] RegisterModel model, CancellationToken cancellationToken)
     {
@@ -23,9 +23,9 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         }
         catch (Exception ex)
         {
-            return BadRequest(new { message = ex.Message});
+            return BadRequest(new { message = ex.Message });
         }
-        
+
     }
 
     [HttpPost]
