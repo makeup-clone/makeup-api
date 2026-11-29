@@ -22,18 +22,19 @@ public class AppDbContext : IdentityDbContext<
     public AppDbContext(DbContextOptions<AppDbContext> options)
     : base(options) { }
 
-    public DbSet<CategoryEntity> Categories { get; set; }
-    public DbSet<ProductEntity> Products { get; set; }
+    public DbSet<CartEntity> Carts { get; set; }
     public DbSet<BrandEntity> Brands { get; set; }
+    public DbSet<ReviewEntity> Reviews { get; set; }
+    public DbSet<ProductEntity> Products { get; set; }
+    public DbSet<FavoriteEntity> Favorites { get; set; }
+    public DbSet<CategoryEntity> Categories { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<ProductImageEntity> ProductImages { get; set; }
-    public DbSet<ProductAttributeEntity> ProductAttributes { get; set; }
-    public DbSet<ProductAttributeValueEntity> ProductAttributeValues { get; set; }
+    public DbSet<VerificationCode> VerificationCodes { get; set; }
     public DbSet<AttributeValueEntity> AttributeValues { get; set; }
     public DbSet<ProductVariantEntity> ProductVariants { get; set; }
-    public DbSet<ReviewEntity> Reviews { get; set; }
-    public DbSet<CartEntity> Carts { get; set; }
-    public DbSet<FavoriteEntity> Favorites { get; set; }
-    public DbSet<RefreshToken> RefreshTokens { get; set; }
+    public DbSet<ProductAttributeEntity> ProductAttributes { get; set; }
+    public DbSet<ProductAttributeValueEntity> ProductAttributeValues { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
