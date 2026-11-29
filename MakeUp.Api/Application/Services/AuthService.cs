@@ -4,6 +4,7 @@ using Application.Models;
 using Domain.Constants;
 using Domain.Entities;
 using Domain.Entities.Identity;
+using Domain.Enums;
 using Google.Apis.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -13,7 +14,16 @@ using System.Text;
 
 namespace Application.Services;
 
-public class AuthService(UserManager<UserEntity> userManager, IImageService imageService, UserMapper userMapper, IJwtTokenService jwtTokenService, IConfiguration configuration, IAppDbContext context) : IAuthService
+public class AuthService(
+    UserManager<UserEntity> userManager,
+    IImageService imageService,
+    UserMapper userMapper,
+    IJwtTokenService jwtTokenService,
+    IConfiguration configuration,
+    IAppDbContext context,
+    IVerificationCodeService verificationCodeService,
+    IEmailTemplateService emailTemplateService,
+    IEmailService emailService) : IAuthService
 {
     private async Task<string> CreateRefreshTokenAsync(long userId, CancellationToken cancellationToken = default, bool rememberMe = false)
     {
@@ -212,5 +222,70 @@ public class AuthService(UserManager<UserEntity> userManager, IImageService imag
 
         storedToken.IsDeleted = true;
         await context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task RequestCodeAsync(string email, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+            return;
+
+        var user = await userManager.FindByEmailAsync(email.Trim());
+
+        // Тихий вихід, щоб не розкривати існування акаунта
+        if (user is null)
+            return;
+
+        var code = await verificationCodeService.GenerateAsync(
+            user.Id,
+            VerificationPurpose.PasswordReset,
+            TimeSpan.FromMinutes(CodeConfiguration.ExpiresInMinutes),
+            cancellationToken);
+
+        var htmlBody = emailTemplateService.BuildPasswordResetHtml(
+            code,
+            CodeConfiguration.ExpiresInMinutes);
+
+        await emailService.SendAsync(
+            user.Email!,
+            "Код для відновлення пароля",
+            htmlBody,
+            cancellationToken);
+    }
+
+    public async Task<bool> ResetPasswordAsync(
+        string email,
+        string code,
+        string newPassword,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(email) ||
+            string.IsNullOrWhiteSpace(code) ||
+            string.IsNullOrWhiteSpace(newPassword))
+            return false;
+
+        var user = await userManager.FindByEmailAsync(email.Trim());
+        if (user is null)
+            return false;
+
+        var isValid = await verificationCodeService.VerifyAsync(
+            user.Id,
+            VerificationPurpose.PasswordReset,
+            code,
+            CodeConfiguration.MaxCountAttempts,
+            cancellationToken);
+
+        if (!isValid)
+            return false;
+
+        var resetToken = await userManager.GeneratePasswordResetTokenAsync(user);
+        var resetResult = await userManager.ResetPasswordAsync(user, resetToken, newPassword);
+
+        if (!resetResult.Succeeded)
+        {
+            var errors = string.Join(", ", resetResult.Errors.Select(e => e.Description));
+            throw new Exception($"Сталася помилка при зміні пароля: {errors}");
+        }
+
+        return true;
     }
 }
