@@ -252,33 +252,29 @@ public class AuthService(
             cancellationToken);
     }
 
-    public async Task<bool> ResetPasswordAsync(
-        string email,
-        string code,
-        string newPassword,
-        CancellationToken cancellationToken = default)
+    public async Task<AuthResponseModel> ResetPasswordAsync(ResetPasswordModel model, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(email) ||
-            string.IsNullOrWhiteSpace(code) ||
-            string.IsNullOrWhiteSpace(newPassword))
-            return false;
+        if (string.IsNullOrWhiteSpace(model.Email) ||
+            string.IsNullOrWhiteSpace(model.Code) ||
+            string.IsNullOrWhiteSpace(model.NewPassword)) 
+            throw new ArgumentException("Некоректні дані для відновлення пароля.");
 
-        var user = await userManager.FindByEmailAsync(email.Trim());
-        if (user is null)
-            return false;
+        var user = await userManager.FindByEmailAsync(model.Email.Trim());
+        if (user is null || user.IsDeleted)
+            throw new Exception("Невірний код або пошта.");
 
         var isValid = await verificationCodeService.VerifyAsync(
             user.Id,
             VerificationPurpose.PasswordReset,
-            code,
+            model.Code,
             CodeConfiguration.MaxCountAttempts,
             cancellationToken);
 
         if (!isValid)
-            return false;
+            throw new Exception("Невірний або прострочений код підтвердження.");
 
         var resetToken = await userManager.GeneratePasswordResetTokenAsync(user);
-        var resetResult = await userManager.ResetPasswordAsync(user, resetToken, newPassword);
+        var resetResult = await userManager.ResetPasswordAsync(user, resetToken, model.NewPassword);
 
         if (!resetResult.Succeeded)
         {
@@ -286,6 +282,14 @@ public class AuthService(
             throw new Exception($"Сталася помилка при зміні пароля: {errors}");
         }
 
-        return true;
+        var accessToken = await jwtTokenService.CreateTokenAsync(user);
+        var refreshToken = await CreateRefreshTokenAsync(user.Id, cancellationToken, model.RememberMe);
+
+        return new AuthResponseModel
+        {
+            AccessToken = accessToken,
+            RefreshToken = refreshToken,
+            IsPersistent = model.RememberMe
+        };
     }
 }
