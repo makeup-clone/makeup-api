@@ -63,13 +63,16 @@ public class AuthService(
             imageName = await imageService.UploadImageAsync(model.Image, 300, 300, cancellationToken);
 
         var user = userMapper.RegisterModelToUserEntity(model);
-        user.Image = imageName ?? imageService.GetDefaultUserImage();
+        user.Image = imageName is not null
+            ? imageService.BuildImageUrl(imageName) 
+            : imageService.GetDefaultUserImageUrl();
 
         var createResult = await userManager.CreateAsync(user, model.Password);
         if (!createResult.Succeeded)
         {
-            if (imageName != null) 
+            if (imageName is not null)
                 imageService.DeleteImage(imageName);
+
             var errors = string.Join(", ", createResult.Errors.Select(e => e.Description));
             throw new Exception($"Сталася помилка при створенні нового користувача: {errors}");
         }
