@@ -60,7 +60,7 @@ public class AuthService(
 
         string? imageName = null;
         if (model.Image is not null)
-            imageName = await imageService.UploadImageAsync(model.Image, 300, 300, cancellationToken);
+            imageName = await imageService.UploadImageAsync(model.Image, 300, 300, cancellationToken, 100);
 
         var user = userMapper.RegisterModelToUserEntity(model);
         user.Image = imageName is not null
