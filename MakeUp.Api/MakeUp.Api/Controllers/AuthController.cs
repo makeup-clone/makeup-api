@@ -118,9 +118,9 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
     }
 
     [HttpPost("reset-password/request-code")]
-    public async Task<IActionResult> RequestCode([FromBody] RequestPasswordResetCodeModel request, CancellationToken cancellationToken)
+    public async Task<IActionResult> RequestCode([FromBody] RequestPasswordResetCodeModel model, CancellationToken cancellationToken)
     {
-        await authService.RequestCodeAsync(request.Email, cancellationToken);
+        await authService.RequestCodeAsync(model.Email, cancellationToken);
 
         return Ok(new
         {
