@@ -14,4 +14,11 @@ public class ProductsController(IProductService productService) : Controller
         var products = await productService.GetProductsAsync();
         return Ok(products);
     }
+
+    [HttpGet]
+    public async Task<ActionResult<List<ProductItemDto>>> GetByCategory(int categoryId)
+    {
+        var products = await productService.GetProductsByCategoryAsync(categoryId);
+        return Ok(products);
+    }
 }
