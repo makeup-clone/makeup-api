@@ -1,4 +1,5 @@
 ﻿using Application.Models;
+using Application.Models.Categories;
 using Domain.Entities;
 using Riok.Mapperly.Abstractions;
 
@@ -16,4 +17,26 @@ public partial class CategoryMapper
 
     [MapperIgnoreTarget(nameof(CategoryEntity.Children))]
     public partial CategoryEntity CategoryModelToCategoryEntity(CategoryModel model);
+
+    // Зображення обробляється окремо в CategoryService
+    [MapperIgnoreSource(nameof(CategoryCreateModel.Image))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Image))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Id))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.IsDeleted))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.DateCreated))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Parent))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Children))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Products))]
+    public partial CategoryEntity CreateModelToEntity(CategoryCreateModel model);
+
+    [MapperIgnoreSource(nameof(CategoryUpdateModel.Image))]
+    [MapperIgnoreSource(nameof(CategoryUpdateModel.RemoveImage))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Image))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Id))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.IsDeleted))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.DateCreated))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Parent))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Children))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Products))]
+    public partial void UpdateEntity(CategoryUpdateModel model, [MappingTarget] CategoryEntity entity);
 }

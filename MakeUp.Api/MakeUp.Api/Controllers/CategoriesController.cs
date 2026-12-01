@@ -9,9 +9,9 @@ namespace MakeUp.Api.Controllers;
 public class CategoriesController(ICategoryService categoryService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<CategoryModel>>> GetAll()
+    public async Task<ActionResult<List<CategoryModel>>> GetAll(CancellationToken cancellationToken)
     {
-        var categories = await categoryService.GetCategoriesAsync();
+        var categories = await categoryService.GetCategoriesAsync(cancellationToken);
         return Ok(categories);
     }
 }
