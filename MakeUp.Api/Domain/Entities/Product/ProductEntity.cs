@@ -20,6 +20,10 @@ public class ProductEntity : BaseEntity<long>
     public long CategoryId { get; set; }
     public virtual CategoryEntity Category { get; set; } = null!;
 
+    public string ShortDescription { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string DirectionsForUse { get; set; } = string.Empty;
+
     public virtual ICollection<ProductImageEntity> ProductImages { get; set; } = [];
     public virtual ICollection<ProductVariantEntity> Variants { get; set; } = [];
     public virtual ICollection<ReviewEntity> Reviews { get; set; } = [];

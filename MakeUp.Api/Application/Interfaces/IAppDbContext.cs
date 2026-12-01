@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Product;
 using Microsoft.EntityFrameworkCore;
 
 namespace Application.Interfaces;
@@ -6,6 +7,7 @@ namespace Application.Interfaces;
 public interface IAppDbContext
 {
     DbSet<CategoryEntity> Categories { get; }
+    DbSet<ProductEntity> Products { get; }
     DbSet<RefreshToken> RefreshTokens { get; }
     DbSet<VerificationCode> VerificationCodes { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
