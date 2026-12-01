@@ -10,5 +10,5 @@ public interface IAuthService
     Task<AuthResponseModel> RefreshTokenAsync(string? rawRefreshToken, CancellationToken cancellationToken = default);
     Task LogoutAsync(string? rawRefreshToken, CancellationToken cancellationToken = default);
     Task RequestCodeAsync(string email, CancellationToken cancellationToken = default);
-    Task<bool> ResetPasswordAsync(string email, string code, string newPassword, CancellationToken cancellationToken = default);
+    Task<AuthResponseModel> ResetPasswordAsync(ResetPasswordModel model, CancellationToken cancellationToken = default);
 }

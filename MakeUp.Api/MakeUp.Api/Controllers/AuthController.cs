@@ -118,9 +118,9 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
     }
 
     [HttpPost("reset-password/request-code")]
-    public async Task<IActionResult> RequestCode([FromBody] RequestPasswordResetCodeModel request, CancellationToken cancellationToken)
+    public async Task<IActionResult> RequestCode([FromBody] RequestPasswordResetCodeModel model, CancellationToken cancellationToken)
     {
-        await authService.RequestCodeAsync(request.Email, cancellationToken);
+        await authService.RequestCodeAsync(model.Email, cancellationToken);
 
         return Ok(new
         {
@@ -129,19 +129,12 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
     }
 
     [HttpPost("reset-password/reset")]
-    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordModel request, CancellationToken cancellationToken)
+    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordModel model, CancellationToken cancellationToken)
     {
         try
         {
-            var isReset = await authService.ResetPasswordAsync(
-                request.Email,
-                request.Code,
-                request.NewPassword,
-                cancellationToken);
-
-            if (!isReset)
-                return BadRequest(new { message = "Невірний або прострочений код відновлення." });
-
+            var authResponse = await authService.ResetPasswordAsync(model, cancellationToken);
+            cookieService.SetTokenCookie(Response, authResponse.AccessToken, authResponse.RefreshToken, model.RememberMe);
             return Ok(new { message = "Пароль успішно оновлено." });
         }
         catch (Exception ex)

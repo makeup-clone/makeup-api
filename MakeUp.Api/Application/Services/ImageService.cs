@@ -8,6 +8,8 @@ namespace Application.Services;
 
 public class ImageService(IConfiguration configuration, ILogger<ImageService> logger) : IImageService
 {
+    private readonly string _baseUrl = (configuration["PublicBaseUrl"] ?? "http://localhost:5234");
+    private readonly string _dirImageName = (configuration["DirImageName"] ?? "images");
     public async Task<string> UploadImageAsync(IFormFile file, int maxWidth, int maxHeight, CancellationToken cancellationToken = default, int quality = 80)
     {
         if (file == null || file.Length == 0)
@@ -112,8 +114,14 @@ public class ImageService(IConfiguration configuration, ILogger<ImageService> lo
         }
     }
 
-    public string GetDefaultUserImage()
+    public string GetDefaultUserImageUrl()
     {
-        return configuration["DefaultUserImage"] ?? "default-user.webp";
+        return BuildImageUrl(configuration["DefaultUserImage"] ?? "default-user.webp");
+    }
+
+    public string BuildImageUrl(string fileName)
+    {
+        var cleanFileName = fileName.TrimStart('/');
+        return $"{_baseUrl}/{_dirImageName}/{cleanFileName}";
     }
 }
