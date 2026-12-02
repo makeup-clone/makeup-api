@@ -16,7 +16,7 @@ public class RegisterModel
     /// Прізвище
     /// </summary>
     /// <example>exampleLastName</example>
-    public string LastName { get; set; } = string.Empty;
+    public string? LastName { get; set; } = string.Empty;
 
     /// <summary>
     /// Електронна адреса
