@@ -13,8 +13,7 @@ namespace MakeUp.Api.Controllers;
 [Authorize(Roles = Roles.Admin)]
 public class AdminCategoriesController(
     ICategoryService categoryService,
-    IValidator<CategoryCreateModel> createValidator,
-    IValidator<CategoryUpdateModel> updateValidator) : ControllerBase
+    IValidator<CategoryCreateModel> createValidator) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<List<CategoryModel>>> GetAll(CancellationToken cancellationToken)
@@ -48,9 +47,9 @@ public class AdminCategoriesController(
     }
 
     [HttpPut("{id:long}")]
-    public async Task<ActionResult<CategoryModel>> Update(long id, [FromForm] CategoryUpdateModel model, CancellationToken cancellationToken)
+    public async Task<ActionResult<CategoryModel>> Update(long id, [FromForm] CategoryCreateModel model, CancellationToken cancellationToken)
     {
-        var validation = await updateValidator.ValidateAsync(model, cancellationToken);
+        var validation = await createValidator.ValidateAsync(model, cancellationToken);
         if (!validation.IsValid)
             return ValidationProblem(new ValidationProblemDetails(validation.ToDictionary()));
 

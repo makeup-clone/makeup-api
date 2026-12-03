@@ -174,8 +174,6 @@ public static class DbSeeder
             Name = model.Name,
             UrlSlug = model.UrlSlug,
             Priority = model.Priority,
-            Image = model.Image,
-            Description = model.Description,
             Parent = parentEntity
         };
 

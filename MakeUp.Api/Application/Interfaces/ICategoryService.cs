@@ -15,7 +15,7 @@ public interface ICategoryService
 
     /// <returns>Оновлена категорія або null, якщо не знайдено.</returns>
     /// <exception cref="InvalidOperationException">Slug зайнятий, батька не існує або утворюється цикл.</exception>
-    Task<CategoryModel?> UpdateCategoryAsync(long id, CategoryUpdateModel model, CancellationToken cancellationToken = default);
+    Task<CategoryModel?> UpdateCategoryAsync(long id, CategoryCreateModel model, CancellationToken cancellationToken = default);
 
     /// <returns>false, якщо категорію не знайдено.</returns>
     /// <exception cref="InvalidOperationException">Категорія має підкатегорії або товари.</exception>

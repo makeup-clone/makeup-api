@@ -7,10 +7,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services;
 
-public class CategoryService(IAppDbContext context, CategoryMapper categoryMapper, IImageService imageService) : ICategoryService
+// Прибрано IImageService із конструктора, оскільки категорії більше не працюють із зображеннями
+public class CategoryService(IAppDbContext context, CategoryMapper categoryMapper) : ICategoryService
 {
-    private const int ImageMaxSize = 800;
-
     public async Task<List<CategoryModel>> GetCategoriesAsync(CancellationToken cancellationToken = default)
     {
         var allCategories = await context.Categories
@@ -22,7 +21,6 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
             .ToList();
 
         var models = categoryMapper.MapChildren(rootCategories);
-        ApplyImageUrls(models);
         return models;
     }
 
@@ -41,26 +39,13 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
         await EnsureParentExistsAsync(model.ParentId, cancellationToken);
 
         var entity = categoryMapper.CreateModelToEntity(model);
-
-        if (model.Image is not null)
-            entity.Image = await imageService.UploadImageAsync(model.Image, ImageMaxSize, ImageMaxSize, cancellationToken);
-
-        try
-        {
-            context.Categories.Add(entity);
-            await context.SaveChangesAsync(cancellationToken);
-        }
-        catch
-        {
-            if (entity.Image is not null)
-                imageService.DeleteImage(entity.Image);
-            throw;
-        }
+        context.Categories.Add(entity);
+        await context.SaveChangesAsync(cancellationToken);
 
         return ToModel(entity);
     }
 
-    public async Task<CategoryModel?> UpdateCategoryAsync(long id, CategoryUpdateModel model, CancellationToken cancellationToken = default)
+    public async Task<CategoryModel?> UpdateCategoryAsync(long id, CategoryCreateModel model, CancellationToken cancellationToken = default)
     {
         var entity = await context.Categories.FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
         if (entity is null)
@@ -70,35 +55,8 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
         await EnsureParentExistsAsync(model.ParentId, cancellationToken);
         await EnsureNoCycleAsync(id, model.ParentId, cancellationToken);
 
-        var oldImage = entity.Image;
-        string? newImage = null;
-
         categoryMapper.UpdateEntity(model, entity);
-
-        if (model.Image is not null)
-        {
-            newImage = await imageService.UploadImageAsync(model.Image, ImageMaxSize, ImageMaxSize, cancellationToken);
-            entity.Image = newImage;
-        }
-        else if (model.RemoveImage)
-        {
-            entity.Image = null;
-        }
-
-        try
-        {
-            await context.SaveChangesAsync(cancellationToken);
-        }
-        catch
-        {
-            if (newImage is not null)
-                imageService.DeleteImage(newImage);
-            throw;
-        }
-
-        // Старий файл видаляємо лише після успішного збереження
-        if (oldImage is not null && oldImage != entity.Image)
-            imageService.DeleteImage(oldImage);
+        await context.SaveChangesAsync(cancellationToken);
 
         return ToModel(entity);
     }
@@ -118,9 +76,6 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
         context.Categories.Remove(entity);
         await context.SaveChangesAsync(cancellationToken);
 
-        if (entity.Image is not null)
-            imageService.DeleteImage(entity.Image);
-
         return true;
     }
 
@@ -128,20 +83,7 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
     {
         var model = categoryMapper.CategoryEntityToCategoryModel(entity);
         model.Children = [];
-        ApplyImageUrls([model]);
         return model;
-    }
-
-    // У БД зберігається лише ім'я файлу; клієнту віддаємо повний URL
-    private void ApplyImageUrls(IEnumerable<CategoryModel> models)
-    {
-        foreach (var model in models)
-        {
-            if (!string.IsNullOrWhiteSpace(model.Image) && !model.Image.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                model.Image = imageService.BuildImageUrl(model.Image);
-
-            ApplyImageUrls(model.Children);
-        }
     }
 
     private async Task EnsureSlugIsFreeAsync(string slug, long? exceptId, CancellationToken cancellationToken)
