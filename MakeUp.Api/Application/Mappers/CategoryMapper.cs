@@ -1,4 +1,5 @@
 ﻿using Application.Models;
+using Application.Models.Categories;
 using Domain.Entities;
 using Riok.Mapperly.Abstractions;
 
@@ -16,4 +17,20 @@ public partial class CategoryMapper
 
     [MapperIgnoreTarget(nameof(CategoryEntity.Children))]
     public partial CategoryEntity CategoryModelToCategoryEntity(CategoryModel model);
+
+    [MapperIgnoreTarget(nameof(CategoryEntity.Id))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.IsDeleted))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.DateCreated))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Parent))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Children))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Products))]
+    public partial CategoryEntity CreateModelToEntity(CategoryCreateModel model);
+
+    [MapperIgnoreTarget(nameof(CategoryEntity.Id))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.IsDeleted))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.DateCreated))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Parent))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Children))]
+    [MapperIgnoreTarget(nameof(CategoryEntity.Products))]
+    public partial void UpdateEntity(CategoryCreateModel model, CategoryEntity entity);
 }

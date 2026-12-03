@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using Application.Interfaces;
 using Domain.Constants;
 using Domain.Entities;
 using Domain.Entities.Identity;
@@ -23,7 +24,7 @@ public static class DbSeeder
         logger.LogInformation("Розпочато процес ініціалізації та сідування бази даних...");
 
         await SeedRolesAsync(roleManager, logger);
-        await SeedUsersAsync(userManager, logger);
+        await SeedUsersAsync(userManager, logger, serviceProvider.GetRequiredService<IImageService>());
         await SeedCategoriesAsync(dbContext, logger);
         await SeedBrandsAsync(dbContext, logger);
         await SeedProductsAsync(dbContext, logger);
@@ -77,7 +78,7 @@ public static class DbSeeder
     }
 
 
-    public static async Task SeedUsersAsync(UserManager<UserEntity> userManager, ILogger logger)
+    public static async Task SeedUsersAsync(UserManager<UserEntity> userManager, ILogger logger, IImageService imageService)
     {
         var users = await GetDeserializeJsonData<List<UserSeedModel>>("Users.json", logger);
 
@@ -103,7 +104,7 @@ public static class DbSeeder
                 Email = model.Email,
                 FirstName = model.FirstName,
                 LastName = model.LastName,
-                Image = model.Image,
+                Image = imageService.BuildImageUrl(model.Image ?? "default-user.webp"),
                 EmailConfirmed = true
             };
 
@@ -173,8 +174,6 @@ public static class DbSeeder
             Name = model.Name,
             UrlSlug = model.UrlSlug,
             Priority = model.Priority,
-            Image = model.Image,
-            Description = model.Description,
             Parent = parentEntity
         };
 
