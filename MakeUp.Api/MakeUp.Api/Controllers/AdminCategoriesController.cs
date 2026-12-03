@@ -15,11 +15,11 @@ public class AdminCategoriesController(
     ICategoryService categoryService,
     IValidator<CategoryCreateModel> createValidator) : ControllerBase
 {
-    [HttpGet]
-    public async Task<ActionResult<List<CategoryModel>>> GetAll(CancellationToken cancellationToken)
-    {
-        return Ok(await categoryService.GetCategoriesAsync(cancellationToken));
-    }
+    //[HttpGet]
+    //public async Task<ActionResult<List<CategoryModel>>> GetAll(CancellationToken cancellationToken)
+    //{
+    //    return Ok(await categoryService.GetCategoriesAsync(cancellationToken));
+    //}
 
     [HttpGet("{id:long}")]
     public async Task<ActionResult<CategoryModel>> GetById(long id, CancellationToken cancellationToken)
