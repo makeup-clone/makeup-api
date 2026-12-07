@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace MakeUp.Api.Controllers;
 
-[Route("api/[controller]/[action]")]
+[Route("api/products")]
 [ApiController]
 public class ProductsController(IProductService productService) : Controller
 {
@@ -15,7 +15,7 @@ public class ProductsController(IProductService productService) : Controller
         return Ok(products);
     }
 
-    [HttpGet]
+    [HttpGet("get-by-categoryId")]
     public async Task<ActionResult<List<ProductItemDto>>> GetByCategory(int categoryId)
     {
         var products = await productService.GetProductsByCategoryAsync(categoryId);

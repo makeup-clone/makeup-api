@@ -2,6 +2,7 @@ using Application.Interfaces;
 using Application.Mappers;
 using Application.Models;
 using Application.Services;
+using Application.Validators.Categories;
 using Domain.Constants;
 using Domain.Entities.Identity;
 using FluentValidation;
@@ -42,6 +43,7 @@ builder.Services.AddSingleton<UserMapper>();
 builder.Services.AddSingleton<ProductMapper>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+builder.Services.AddValidatorsFromAssemblyContaining<CategoryCreateModelValidator>();
 
 builder.Services.AddIdentity<UserEntity, RoleEntity>(options =>
 {
