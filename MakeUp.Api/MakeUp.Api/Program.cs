@@ -29,24 +29,24 @@ builder.Services.AddScoped<IAppDbContext>(provider => provider.GetRequiredServic
 
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IImageService, ImageService>();
+builder.Services.AddScoped<IBrandService, BrandService>();
 builder.Services.AddScoped<ICookieService, CookieService>();
+builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
-builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IAdminProductService, AdminProductService>();
-builder.Services.AddScoped<IBrandService, BrandService>();
 builder.Services.AddScoped<IEmailTemplateService, EmailTemplateService>();
 builder.Services.AddScoped<IVerificationCodeService, VerificationCodeService>();
 builder.Services.AddScoped<IEmailVerificationService, EmailVerificationService>();
 
 builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("Smtp"));
 
-builder.Services.AddSingleton<CategoryMapper>();
 builder.Services.AddSingleton<UserMapper>();
-builder.Services.AddSingleton<ProductMapper>();
-builder.Services.AddSingleton<AdminProductMapper>();
 builder.Services.AddSingleton<BrandMapper>();
+builder.Services.AddSingleton<ProductMapper>();
+builder.Services.AddSingleton<CategoryMapper>();
+builder.Services.AddSingleton<AdminProductMapper>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddValidatorsFromAssemblyContaining<CategoryCreateModelValidator>();

@@ -1,4 +1,7 @@
+using Application.Binders;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Application.Models.Products.Admin;
 
@@ -21,6 +24,8 @@ public class ProductUpsertModel
     public string? DirectionsForUse { get; set; }
 
     /// <summary>Варіанти: з Id — оновлюються, без Id — створюються, відсутні — видаляються.</summary>
+    [FromForm(Name = "Variants")]
+    [ModelBinder(BinderType = typeof(ProductVariantsJsonBinder))]
     public List<ProductVariantUpsertModel> Variants { get; set; } = [];
 
     /// <summary>Лише для оновлення: Id наявних зображень, які лишаються, у потрібному порядку.</summary>
