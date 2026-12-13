@@ -20,11 +20,11 @@ public class EmailTemplateService(IStringLocalizer<SharedResources> localizer) :
     public string BuildPasswordResetHtml(string code, int expiresInMinutes)
     {
         return BuildCodeCardHtml(
-            localizer["EmailTemplate_PasswordReset_Title"].Value,
-            localizer["EmailTemplate_PasswordReset_Lead"].Value,
+            localizer["EmailTemplate_ResetPassword_Title"].Value,
+            localizer["EmailTemplate_ResetPassword_Lead"].Value,
             code,
             expiresInMinutes,
-            localizer["EmailTemplate_PasswordReset_Ignore"].Value);
+            localizer["EmailTemplate_ResetPassword_Ignore"].Value);
     }
 
     private string BuildCodeCardHtml(
@@ -39,13 +39,13 @@ public class EmailTemplateService(IStringLocalizer<SharedResources> localizer) :
             ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
             : localizer["EmailTemplate_HtmlLang"].Value;
 
-        var expiresText = localizer["EmailTemplate_CodeExpiresInMinutes", expiresInMinutes].Value;
-        var footerText = localizer["EmailTemplate_AutoMessageFooter"].Value;
+        var expiresText = localizer["EmailTemplate_CodeValidity", expiresInMinutes].Value;
+        var footerText = localizer["EmailTemplate_FooterAutoMessage"].Value;
 
         return
         $"""
         <!DOCTYPE html>
-        <html lang="uk">
+        <html lang="{htmlLang}">
         <head>
           <meta charset="UTF-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />

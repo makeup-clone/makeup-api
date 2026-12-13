@@ -162,6 +162,9 @@
   <data name="Auth_InvalidPasswordResetData" xml:space="preserve">
     <value>Invalid password reset data.</value>
   </data>
+  <data name="Auth_InvalidRefreshToken" xml:space="preserve">
+    <value>Invalid refresh token.</value>
+  </data>
   <data name="Auth_LoginSuccess" xml:space="preserve">
     <value>Login successful</value>
   </data>
@@ -230,6 +233,9 @@
   </data>
   <data name="EmailTemplate_FooterAutoMessage" xml:space="preserve">
     <value>This is an automated message, please do not reply.</value>
+  </data>
+  <data name="EmailTemplate_HtmlLang" xml:space="preserve">
+    <value>en</value>
   </data>
   <data name="EmailTemplate_ResetPassword_Ignore" xml:space="preserve">
     <value>If you did not request a password reset, simply ignore this email.</value>

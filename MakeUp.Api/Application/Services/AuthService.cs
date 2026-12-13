@@ -162,7 +162,7 @@ public class AuthService(
             if (!addLoginResult.Succeeded)
             {
                 var errors = string.Join(", ", addLoginResult.Errors.Select(e => e.Description));
-                throw new Exception($"Не вдалося прив'язати Google-акаунт до користувача: {errors}");
+                throw new Exception(localizer["Auth_GoogleLinkFailed", errors].Value);
             }
         }
 
@@ -178,7 +178,7 @@ public class AuthService(
     public async Task<AuthResponseModel> RefreshTokenAsync(string? rawRefreshToken, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(rawRefreshToken))
-            throw new UnauthorizedAccessException("Refresh-токен відсутній.");
+            throw new UnauthorizedAccessException(localizer["Auth_RefreshTokenMissing"].Value);
 
         var tokenHash = ComputeSha256Hash(rawRefreshToken);
 
@@ -187,13 +187,13 @@ public class AuthService(
             .FirstOrDefaultAsync(rt => rt.Token == tokenHash, cancellationToken);
 
         if (storedToken is null || storedToken.IsDeleted)
-            throw new UnauthorizedAccessException("Невалідний refresh-токен.");
+            throw new UnauthorizedAccessException(localizer["Auth_InvalidRefreshToken"].Value);
 
         if (storedToken.ExpirationDate <= DateTime.UtcNow)
         {
             storedToken.IsDeleted = true;
             await context.SaveChangesAsync(cancellationToken);
-            throw new UnauthorizedAccessException("Термін дії refresh-токена вичерпано.");
+            throw new UnauthorizedAccessException(localizer["Auth_RefreshTokenExpired"].Value);
         }
 
         if (storedToken.User is null || storedToken.User.IsDeleted)

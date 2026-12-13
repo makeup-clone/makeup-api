@@ -162,6 +162,9 @@
   <data name="Auth_InvalidPasswordResetData" xml:space="preserve">
     <value>Некоректні дані для відновлення пароля.</value>
   </data>
+  <data name="Auth_InvalidRefreshToken" xml:space="preserve">
+    <value>Невалідний refresh-токен.</value>
+  </data>
   <data name="Auth_LoginSuccess" xml:space="preserve">
     <value>Успішний вхід</value>
   </data>
@@ -230,6 +233,9 @@
   </data>
   <data name="EmailTemplate_FooterAutoMessage" xml:space="preserve">
     <value>Це автоматичне повідомлення, відповідати на нього не потрібно.</value>
+  </data>
+  <data name="EmailTemplate_HtmlLang" xml:space="preserve">
+    <value>uk</value>
   </data>
   <data name="EmailTemplate_ResetPassword_Ignore" xml:space="preserve">
     <value>Якщо ви не запитували відновлення пароля, просто проігноруйте цей лист.</value>
