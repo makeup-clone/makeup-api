@@ -42,6 +42,20 @@ builder.Services.AddScoped<IEmailVerificationService, EmailVerificationService>(
 
 builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("Smtp"));
 
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var supportedCultures = new[]{
+        new CultureInfo("ua"),
+        new CultureInfo("es")
+    };
+
+    options.DefaultRequestCulture = new RequestCulture("ua");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+
+    options.RequestCultureProviders.Insert(0, new CookieRequestCultureProvider());
+});
+
 builder.Services.AddSingleton<UserMapper>();
 builder.Services.AddSingleton<BrandMapper>();
 builder.Services.AddSingleton<ProductMapper>();
@@ -63,6 +77,7 @@ builder.Services.AddIdentity<UserEntity, RoleEntity>(options =>
 .AddEntityFrameworkStores<AppDbContext>()
 .AddDefaultTokenProviders();
 
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen(options =>
