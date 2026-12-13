@@ -1,4 +1,7 @@
-﻿using Application.Interfaces;
+﻿using System.Globalization;
+using System.Security.Claims;
+using System.Text;
+using Application.Interfaces;
 using Application.Mappers;
 using Application.Models;
 using Application.Services;
@@ -10,13 +13,11 @@ using Infrastructure;
 using Infrastructure.Seed;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Localization;
-using System.Globalization;
-using System.Security.Claims;
-using System.Text;
 
 Console.OutputEncoding = Encoding.UTF8;
 
@@ -45,15 +46,14 @@ builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("Smtp"
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     var supportedCultures = new[]{
-        new CultureInfo("ua"),
+        new CultureInfo("uk"),
         new CultureInfo("es")
     };
 
-    options.DefaultRequestCulture = new RequestCulture("ua");
-    options.SupportedCultures = supportedCultures;
+    options.DefaultRequestCulture = new RequestCulture("uk");
+    options.SupportedCultures = [CultureInfo.InvariantCulture, .. supportedCultures];
     options.SupportedUICultures = supportedCultures;
-
-    options.RequestCultureProviders.Insert(0, new CookieRequestCultureProvider());
+    options.ApplyCurrentCultureToResponseHeaders = true;
 });
 
 builder.Services.AddSingleton<UserMapper>();
@@ -77,8 +77,7 @@ builder.Services.AddIdentity<UserEntity, RoleEntity>(options =>
 .AddEntityFrameworkStores<AppDbContext>()
 .AddDefaultTokenProviders();
 
-builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
-
+builder.Services.AddLocalization();
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -169,6 +168,9 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
+    var localizationOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value;
+    app.UseRequestLocalization(localizationOptions);
 }
 
 // Інваріантна культура: десяткові числа з форм (ціни) парсяться з крапкою незалежно від локалі сервера

@@ -1,6 +1,7 @@
 ﻿using Application.Interfaces;
 using Application.Mappers;
 using Application.Models;
+using Application.Resources;
 using Domain.Constants;
 using Domain.Entities;
 using Domain.Entities.Identity;
@@ -9,6 +10,7 @@ using Google.Apis.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Localization;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -23,7 +25,8 @@ public class AuthService(
     IAppDbContext context,
     IVerificationCodeService verificationCodeService,
     IEmailTemplateService emailTemplateService,
-    IEmailService emailService) : IAuthService
+    IEmailService emailService,
+    IStringLocalizer<SharedResources> localizer) : IAuthService
 {
     private async Task<string> CreateRefreshTokenAsync(long userId, CancellationToken cancellationToken = default, bool rememberMe = false)
     {
@@ -56,7 +59,7 @@ public class AuthService(
     {
         var existUser = await userManager.FindByEmailAsync(model.Email);
         if (existUser != null)
-            throw new Exception("Користувач із такою електронною поштою вже існує.");
+            throw new Exception(localizer["Auth_EmailAlreadyExists"].Value);
 
         string? imageName = null;
         if (model.Image is not null)
@@ -74,14 +77,14 @@ public class AuthService(
                 imageService.DeleteImage(imageName);
 
             var errors = string.Join(", ", createResult.Errors.Select(e => e.Description));
-            throw new Exception($"Сталася помилка при створенні нового користувача: {errors}");
+            throw new Exception(localizer["Auth_UserCreateFailed"].Value);
         }
 
         var roleResult = await userManager.AddToRoleAsync(user, Roles.User);
         if (!roleResult.Succeeded)
         {
             var errors = string.Join(", ", roleResult.Errors.Select(e => e.Description));
-            throw new Exception($"Сталася помилка при додаванні ролі: {errors}");
+            throw new Exception(localizer["Auth_RoleAssignFailed"].Value);
         }
         
         var accessToken = await jwtTokenService.CreateTokenAsync(user);
@@ -97,11 +100,11 @@ public class AuthService(
     {
         var user = await userManager.FindByEmailAsync(model.Email);
         if (user == null)
-            throw new Exception("Невірний email або пароль.");
+            throw new Exception(localizer["Auth_InvalidCredentials"].Value);
 
         var isPassValid = await userManager.CheckPasswordAsync(user, model.Password);
         if (!isPassValid)
-            throw new Exception("Невірний email або пароль.");
+            throw new Exception(localizer["Auth_InvalidCredentials"].Value);
 
         var accessToken = await jwtTokenService.CreateTokenAsync(user);
         var refreshToken = await CreateRefreshTokenAsync(user.Id, cancellationToken, model.RememberMe);
@@ -123,7 +126,7 @@ public class AuthService(
             });
 
         if (!payload.EmailVerified)
-            throw new Exception("Пошта не підтверджена в Google акаунті.");
+            throw new Exception(localizer["Auth_GoogleEmailNotVerified"].Value);
 
         const string provider = "Google";
         var providerKey = payload.Subject;
@@ -143,14 +146,14 @@ public class AuthService(
                 if (!createResult.Succeeded)
                 {
                     var errors = string.Join(", ", createResult.Errors.Select(e => e.Description));
-                    throw new Exception($"Сталася помилка при створенні нового користувача: {errors}");
+                    throw new Exception(localizer["Auth_UserCreateFailed", errors].Value);
                 }
 
                 var roleResult = await userManager.AddToRoleAsync(user, Roles.User);
                 if (!roleResult.Succeeded)
                 {
                     var errors = string.Join(", ", roleResult.Errors.Select(e => e.Description));
-                    throw new Exception($"Сталася помилка при додаванні ролі: {errors}");
+                    throw new Exception(localizer["Auth_RoleAssignFailed", errors].Value);
                 }
             }
 
@@ -194,7 +197,7 @@ public class AuthService(
         }
 
         if (storedToken.User is null || storedToken.User.IsDeleted)
-            throw new UnauthorizedAccessException("Користувача не знайдено або акаунт неактивний.");
+            throw new UnauthorizedAccessException(localizer["Auth_UserNotFoundOrInactive"].Value);
 
         // Позначаємо поточний refresh-токен як використаний (ротація)
         storedToken.IsDeleted = true;
@@ -250,7 +253,7 @@ public class AuthService(
 
         await emailService.SendAsync(
             user.Email!,
-            "Код для відновлення пароля",
+            localizer["Auth_PasswordResetEmailSubject"].Value,
             htmlBody,
             cancellationToken);
     }
@@ -260,11 +263,11 @@ public class AuthService(
         if (string.IsNullOrWhiteSpace(model.Email) ||
             string.IsNullOrWhiteSpace(model.Code) ||
             string.IsNullOrWhiteSpace(model.NewPassword)) 
-            throw new ArgumentException("Некоректні дані для відновлення пароля.");
+            throw new ArgumentException(localizer["Auth_InvalidPasswordResetData"].Value);
 
         var user = await userManager.FindByEmailAsync(model.Email.Trim());
         if (user is null || user.IsDeleted)
-            throw new Exception("Невірний код або пошта.");
+            throw new Exception(localizer["Auth_InvalidCodeOrEmail"].Value);
 
         var isValid = await verificationCodeService.VerifyAsync(
             user.Id,
@@ -274,7 +277,7 @@ public class AuthService(
             cancellationToken);
 
         if (!isValid)
-            throw new Exception("Невірний або прострочений код підтвердження.");
+            throw new Exception(localizer["Auth_InvalidOrExpiredCode"].Value);
 
         var resetToken = await userManager.GeneratePasswordResetTokenAsync(user);
         var resetResult = await userManager.ResetPasswordAsync(user, resetToken, model.NewPassword);
@@ -282,7 +285,7 @@ public class AuthService(
         if (!resetResult.Succeeded)
         {
             var errors = string.Join(", ", resetResult.Errors.Select(e => e.Description));
-            throw new Exception($"Сталася помилка при зміні пароля: {errors}");
+            throw new Exception(localizer["Auth_PasswordChangeFailed"].Value);
         }
 
         var accessToken = await jwtTokenService.CreateTokenAsync(user);

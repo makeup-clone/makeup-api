@@ -118,150 +118,159 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AdminCategory_NotFound" xml:space="preserve">
-    <value>Category not found.</value>
+    <value>Категорію не знайдено.</value>
   </data>
   <data name="AdminProduct_BrandNotFound" xml:space="preserve">
-    <value>Brand not found.</value>
+    <value>Бренд не знайдено.</value>
   </data>
   <data name="AdminProduct_CategoryNotFound" xml:space="preserve">
-    <value>Category not found.</value>
+    <value>Категорію не знайдено.</value>
   </data>
   <data name="AdminProduct_ImageNotBelongsToProduct" xml:space="preserve">
-    <value>The image does not belong to this product.</value>
+    <value>Зображення не належить цьому товару.</value>
   </data>
   <data name="AdminProduct_NotFound" xml:space="preserve">
-    <value>Product not found.</value>
+    <value>Товар не знайдено.</value>
   </data>
   <data name="AdminProduct_SlugAlreadyExists" xml:space="preserve">
-    <value>A product with slug '{0}' already exists.</value>
+    <value>Товар зі slug '{0}' вже існує.</value>
   </data>
   <data name="AdminProduct_VariantNotBelongsToProduct" xml:space="preserve">
-    <value>The variant does not belong to this product.</value>
+    <value>Варіант не належить цьому товару.</value>
   </data>
   <data name="Auth_EmailAlreadyExists" xml:space="preserve">
-    <value>A user with this email already exists.</value>
+    <value>Користувач із такою електронною поштою вже існує.</value>
   </data>
   <data name="Auth_GoogleEmailNotVerified" xml:space="preserve">
-    <value>Email is not verified in the Google account.</value>
+    <value>Пошта не підтверджена в Google акаунті.</value>
+  </data>
+  <data name="Auth_GoogleLinkFailed" xml:space="preserve">
+    <value>Не вдалося прив'язати Google-акаунт до користувача: {0}</value>
   </data>
   <data name="Auth_GoogleLoginSuccess" xml:space="preserve">
-    <value>Signed in with Google successfully</value>
+    <value>Успішний вхід через Google</value>
   </data>
   <data name="Auth_InvalidCodeOrEmail" xml:space="preserve">
-    <value>Invalid code or email.</value>
+    <value>Невірний код або пошта.</value>
   </data>
   <data name="Auth_InvalidCredentials" xml:space="preserve">
-    <value>Invalid email or password.</value>
+    <value>Невірний email або пароль.</value>
   </data>
   <data name="Auth_InvalidOrExpiredCode" xml:space="preserve">
-    <value>Invalid or expired verification code.</value>
+    <value>Невірний або прострочений код підтвердження.</value>
   </data>
   <data name="Auth_InvalidPasswordResetData" xml:space="preserve">
-    <value>Invalid password reset data.</value>
+    <value>Некоректні дані для відновлення пароля.</value>
   </data>
   <data name="Auth_LoginSuccess" xml:space="preserve">
-    <value>Login successful</value>
+    <value>Успішний вхід</value>
   </data>
   <data name="Auth_LogoutSuccess" xml:space="preserve">
-    <value>Logged out successfully</value>
+    <value>Успішний вихід із системи</value>
   </data>
   <data name="Auth_PasswordChangeFailed" xml:space="preserve">
-    <value>An error occurred while changing the password: {0}</value>
+    <value>Сталася помилка при зміні пароля: {0}</value>
   </data>
   <data name="Auth_PasswordResetCodeSent" xml:space="preserve">
-    <value>If the specified email is registered, a password reset code has been sent.</value>
+    <value>Якщо вказана пошта зареєстрована, код для відновлення пароля надіслано.</value>
   </data>
   <data name="Auth_PasswordResetEmailSubject" xml:space="preserve">
-    <value>Password reset code</value>
+    <value>Код для відновлення пароля</value>
   </data>
   <data name="Auth_PasswordResetSuccess" xml:space="preserve">
-    <value>Password updated successfully.</value>
+    <value>Пароль успішно оновлено.</value>
   </data>
   <data name="Auth_RefreshTokenExpired" xml:space="preserve">
-    <value>Refresh token has expired.</value>
+    <value>Термін дії refresh-токена вичерпано.</value>
   </data>
   <data name="Auth_RefreshTokenInvalid" xml:space="preserve">
-    <value>Invalid refresh token.</value>
+    <value>Невалідний refresh-токен.</value>
   </data>
   <data name="Auth_RefreshTokenMissing" xml:space="preserve">
-    <value>Refresh token is missing.</value>
+    <value>Refresh-токен відсутній.</value>
   </data>
   <data name="Auth_RegisterSuccess" xml:space="preserve">
-    <value>Registration successful</value>
+    <value>Реєстрація успішна</value>
+  </data>
+  <data name="Auth_RoleAssignFailed" xml:space="preserve">
+    <value>Сталася помилка при додаванні ролі: {0}</value>
+  </data>
+  <data name="Auth_UserCreateFailed" xml:space="preserve">
+    <value>Сталася помилка при створенні нового користувача: {0}</value>
   </data>
   <data name="Auth_UserNotFoundOrInactive" xml:space="preserve">
-    <value>User not found or account is inactive.</value>
+    <value>Користувача не знайдено або акаунт неактивний.</value>
   </data>
   <data name="Category_CircularReference" xml:space="preserve">
-    <value>A category cannot be nested inside itself or its own subcategory.</value>
+    <value>Категорія не може бути вкладена сама в себе або у свою підкатегорію.</value>
   </data>
   <data name="Category_HasProducts" xml:space="preserve">
-    <value>Cannot delete a category that contains products.</value>
+    <value>Неможливо видалити категорію, яка містить товари.</value>
   </data>
   <data name="Category_HasSubcategories" xml:space="preserve">
-    <value>Cannot delete a category that contains subcategories.</value>
+    <value>Неможливо видалити категорію, яка містить підкатегорії.</value>
   </data>
   <data name="Category_ParentNotFound" xml:space="preserve">
-    <value>Parent category not found.</value>
+    <value>Батьківську категорію не знайдено.</value>
   </data>
   <data name="Category_SlugAlreadyExists" xml:space="preserve">
-    <value>A category with slug '{0}' already exists.</value>
+    <value>Категорія зі slug '{0}' вже існує.</value>
   </data>
   <data name="EmailTemplate_CodeValidity" xml:space="preserve">
-    <value>The code is valid for {0} min.</value>
+    <value>Код дійсний протягом {0} хв.</value>
   </data>
   <data name="EmailTemplate_ConfirmEmail_Ignore" xml:space="preserve">
-    <value>If you did not request this code, simply ignore this email — your account remains safe.</value>
+    <value>Якщо ви не запитували цей код, просто проігноруйте лист — ваш акаунт залишається в безпеці.</value>
   </data>
   <data name="EmailTemplate_ConfirmEmail_Lead" xml:space="preserve">
-    <value>Use this one-time code to verify your email address:</value>
+    <value>Використайте цей одноразовий код, щоб підтвердити вашу адресу електронної пошти:</value>
   </data>
   <data name="EmailTemplate_ConfirmEmail_Title" xml:space="preserve">
-    <value>Email Verification</value>
+    <value>Підтвердження електронної пошти</value>
   </data>
   <data name="EmailTemplate_FooterAutoMessage" xml:space="preserve">
-    <value>This is an automated message, please do not reply.</value>
+    <value>Це автоматичне повідомлення, відповідати на нього не потрібно.</value>
   </data>
   <data name="EmailTemplate_ResetPassword_Ignore" xml:space="preserve">
-    <value>If you did not request a password reset, simply ignore this email.</value>
+    <value>Якщо ви не запитували відновлення пароля, просто проігноруйте цей лист.</value>
   </data>
   <data name="EmailTemplate_ResetPassword_Lead" xml:space="preserve">
-    <value>Use this one-time code to set a new password for your account:</value>
+    <value>Використайте цей одноразовий код, щоб встановити новий пароль для вашого акаунта:</value>
   </data>
   <data name="EmailTemplate_ResetPassword_Title" xml:space="preserve">
-    <value>Password Reset</value>
+    <value>Відновлення пароля</value>
   </data>
   <data name="EmailVerification_CodeSentIfEligible" xml:space="preserve">
-    <value>If the specified email is registered and not yet verified, a code has been sent.</value>
+    <value>Якщо вказана пошта зареєстрована та ще не підтверджена, код надіслано.</value>
   </data>
   <data name="EmailVerification_ConfirmedSuccess" xml:space="preserve">
-    <value>Email address verified successfully.</value>
+    <value>Електронну пошту успішно підтверджено.</value>
   </data>
   <data name="EmailVerification_ConfirmStatusFailed" xml:space="preserve">
-    <value>Failed to update the user's email verification status.</value>
+    <value>Не вдалося оновити статус підтвердження пошти користувача.</value>
   </data>
   <data name="EmailVerification_EmailSubject" xml:space="preserve">
-    <value>Email verification code</value>
+    <value>Код підтвердження пошти</value>
   </data>
   <data name="EmailVerification_InvalidOrExpiredCode" xml:space="preserve">
-    <value>Invalid or expired verification code.</value>
+    <value>Невірний або прострочений код підтвердження.</value>
   </data>
   <data name="TestImage_DeleteSuccess" xml:space="preserve">
-    <value>Deletion of file '{0}' completed successfully.</value>
+    <value>Видалення файлу '{0}' успішно завершена.</value>
   </data>
   <data name="TestImage_FileNameNotSpecified" xml:space="preserve">
-    <value>File name is not specified.</value>
+    <value>Назву файлу не вказано.</value>
   </data>
   <data name="TestImage_FileNotFoundOrAlreadyDeleted" xml:space="preserve">
-    <value>File not found or has already been deleted.</value>
+    <value>Файл не знайдено або його вже було видалено.</value>
   </data>
   <data name="TestImage_FileNotSelected" xml:space="preserve">
-    <value>No file selected.</value>
+    <value>Файл не вибрано.</value>
   </data>
   <data name="TestImage_RequestCancelled" xml:space="preserve">
-    <value>The request was cancelled by the client.</value>
+    <value>Запит було скасовано клієнтом.</value>
   </data>
   <data name="TestImage_UploadedWebpSuccess" xml:space="preserve">
-    <value>Image uploaded and saved in WebP format successfully.</value>
+    <value>Зображення успішно завантажено та збережено у форматі WebP.</value>
   </data>
 </root>

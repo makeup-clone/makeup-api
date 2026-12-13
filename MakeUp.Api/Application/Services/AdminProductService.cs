@@ -2,15 +2,18 @@ using Application.Interfaces;
 using Application.Mappers;
 using Application.Models;
 using Application.Models.Products.Admin;
+using Application.Resources;
 using Domain.Entities.Product;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace Application.Services;
 
 public class AdminProductService(
     IAppDbContext context,
     IImageService imageService,
-    AdminProductMapper mapper) : IAdminProductService
+    AdminProductMapper mapper, 
+    IStringLocalizer<SharedResources> localizer) : IAdminProductService
 {
     private const int ImageMaxSize = 1200;
     private const int ImageQuality = 85;
@@ -101,7 +104,7 @@ public class AdminProductService(
         // Варіанти: оновити наявні, створити нові, видалити відсутні
         var existingVariants = entity.Variants.ToDictionary(v => v.Id);
         if (model.Variants.Any(v => v.Id is not null && !existingVariants.ContainsKey(v.Id.Value)))
-            throw new InvalidOperationException("Варіант не належить цьому товару.");
+            throw new InvalidOperationException(localizer["AdminProduct_VariantNotBelongsToProduct"].Value);
 
         var keptVariantIds = model.Variants.Where(v => v.Id is not null).Select(v => v.Id!.Value).ToHashSet();
         foreach (var removed in entity.Variants.Where(v => !keptVariantIds.Contains(v.Id)).ToList())
@@ -118,7 +121,7 @@ public class AdminProductService(
         // Зображення: лишаються ExistingImageIds у заданому порядку, нові додаються в кінець
         var existingImages = entity.ProductImages.ToDictionary(i => i.Id);
         if (model.ExistingImageIds.Any(imageId => !existingImages.ContainsKey(imageId)))
-            throw new InvalidOperationException("Зображення не належить цьому товару.");
+            throw new InvalidOperationException(localizer["AdminProduct_ImageNotBelongsToProduct"].Value);
 
         var removedImages = entity.ProductImages.Where(i => !model.ExistingImageIds.Contains(i.Id)).ToList();
         foreach (var removed in removedImages)
@@ -188,13 +191,13 @@ public class AdminProductService(
     private async Task EnsureReferencesAsync(ProductUpsertModel model, long? exceptId, CancellationToken cancellationToken)
     {
         if (await context.Products.AnyAsync(p => p.UrlSlug == model.UrlSlug && p.Id != exceptId, cancellationToken))
-            throw new InvalidOperationException($"Товар зі slug '{model.UrlSlug}' вже існує.");
+            throw new InvalidOperationException(localizer["AdminProduct_SlugAlreadyExists"].Value);
 
         if (!await context.Brands.AnyAsync(b => b.Id == model.BrandId, cancellationToken))
-            throw new InvalidOperationException("Бренд не знайдено.");
+            throw new InvalidOperationException(localizer["AdminProduct_BrandNotFound"].Value);
 
         if (!await context.Categories.AnyAsync(c => c.Id == model.CategoryId, cancellationToken))
-            throw new InvalidOperationException("Категорію не знайдено.");
+            throw new InvalidOperationException(localizer["AdminProduct_CategoryNotFound"].Value);
     }
 
     private static void ApplyFields(ProductUpsertModel model, ProductEntity entity)

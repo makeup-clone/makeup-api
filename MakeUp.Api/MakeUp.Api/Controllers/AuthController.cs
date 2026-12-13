@@ -1,15 +1,19 @@
-﻿using Application.Interfaces;
+﻿using System.Security.Claims;
+using Application.Interfaces;
 using Application.Models;
 using Domain.Constants;
+using Application.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
+using Microsoft.Extensions.Localization;
 
 namespace MakeUp.Api.Controllers;
 
 [Route("api/auth/")]
 [ApiController]
-public class AuthController(IAuthService authService, ICookieService cookieService) : ControllerBase
+public class AuthController(IAuthService authService, 
+    ICookieService cookieService,
+    IStringLocalizer<SharedResources> localizer) : ControllerBase
 {
 
     [HttpPost("register")]
@@ -19,7 +23,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         {
             var authResponse = await authService.RegisterAsync(model, cancellationToken);
             cookieService.SetTokenCookie(Response, authResponse.AccessToken, authResponse.RefreshToken, model.RememberMe);
-            return Ok(new { message = "Реєстрація успішна" });
+            return Ok(new { message = localizer["Auth_RegisterSuccess"].Value });
         }
         catch (Exception ex)
         {
@@ -35,7 +39,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         {
             var authResponse = await authService.LoginAsync(model, cancellationToken);
             cookieService.SetTokenCookie(Response, authResponse.AccessToken, authResponse.RefreshToken, model.RememberMe);
-            return Ok(new { message = "Успішний вхід" });
+            return Ok(new { message = localizer["Auth_LoginSuccess"].Value });
         }
         catch (Exception ex)
         {
@@ -50,7 +54,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         await authService.LogoutAsync(refreshToken, cancellationToken);
 
         cookieService.DeleteTokenCookie(Response);
-        return Ok(new { message = "Успішний вихід із системи" });
+        return Ok(new { message = localizer["Auth_LogoutSuccess"].Value });
     }
 
     [HttpPost("google-login")]
@@ -60,7 +64,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         {
             var authResponse = await authService.GoogleLoginAsync(model, cancellationToken);
             cookieService.SetTokenCookie(Response, authResponse.AccessToken, authResponse.RefreshToken, model.RememberMe);
-            return Ok(new { message = "Успішний вхід через Google" });
+            return Ok(new { message = localizer["Auth_GoogleLoginSuccess"].Value });
         }
         catch (Exception ex)
         {
@@ -101,7 +105,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         {
             var authResponse = await authService.RefreshTokenAsync(refreshToken, cancellationToken);
             cookieService.SetTokenCookie(Response, authResponse.AccessToken, authResponse.RefreshToken, authResponse.IsPersistent ?? false);
-            return Ok(new { message = "Токен успішно оновлено" });
+            return Ok(new { message = localizer["Auth_TokenRefreshed"].Value });
         }
         catch (UnauthorizedAccessException ex)
         {
@@ -114,7 +118,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
     [Authorize]
     public async Task<IActionResult> AuthTest()
     {
-        return Ok(new { message = "Користувач авторизований" });
+        return Ok(new { message = localizer["Auth_UserAuthorized"].Value });
     }
 
     [HttpPost("reset-password/request-code")]
@@ -124,7 +128,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
 
         return Ok(new
         {
-            message = "Якщо вказана пошта зареєстрована, код для відновлення пароля надіслано."
+            message = localizer["Auth_PasswordResetCodeSent"].Value
         });
     }
 
@@ -135,7 +139,7 @@ public class AuthController(IAuthService authService, ICookieService cookieServi
         {
             var authResponse = await authService.ResetPasswordAsync(model, cancellationToken);
             cookieService.SetTokenCookie(Response, authResponse.AccessToken, authResponse.RefreshToken, model.RememberMe);
-            return Ok(new { message = "Пароль успішно оновлено." });
+            return Ok(new { message = localizer["Auth_PasswordResetSuccess"].Value });
         }
         catch (Exception ex)
         {

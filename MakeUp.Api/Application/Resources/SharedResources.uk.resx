@@ -144,6 +144,9 @@
   <data name="Auth_GoogleEmailNotVerified" xml:space="preserve">
     <value>Пошта не підтверджена в Google акаунті.</value>
   </data>
+  <data name="Auth_GoogleLinkFailed" xml:space="preserve">
+    <value>Не вдалося прив'язати Google-акаунт до користувача: {0}</value>
+  </data>
   <data name="Auth_GoogleLoginSuccess" xml:space="preserve">
     <value>Успішний вхід через Google</value>
   </data>
@@ -188,6 +191,12 @@
   </data>
   <data name="Auth_RegisterSuccess" xml:space="preserve">
     <value>Реєстрація успішна</value>
+  </data>
+  <data name="Auth_RoleAssignFailed" xml:space="preserve">
+    <value>Сталася помилка при додаванні ролі: {0}</value>
+  </data>
+  <data name="Auth_UserCreateFailed" xml:space="preserve">
+    <value>Сталася помилка при створенні нового користувача: {0}</value>
   </data>
   <data name="Auth_UserNotFoundOrInactive" xml:space="preserve">
     <value>Користувача не знайдено або акаунт неактивний.</value>

@@ -2,13 +2,17 @@
 using Application.Mappers;
 using Application.Models;
 using Application.Models.Categories;
+using Application.Resources;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace Application.Services;
 
 // Прибрано IImageService із конструктора, оскільки категорії більше не працюють із зображеннями
-public class CategoryService(IAppDbContext context, CategoryMapper categoryMapper) : ICategoryService
+public class CategoryService(IAppDbContext context, 
+    CategoryMapper categoryMapper,
+    IStringLocalizer<SharedResources> localizer) : ICategoryService
 {
     public async Task<List<CategoryModel>> GetCategoriesAsync(CancellationToken cancellationToken = default)
     {
@@ -68,10 +72,10 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
             return false;
 
         if (await context.Categories.AnyAsync(c => c.ParentId == id, cancellationToken))
-            throw new InvalidOperationException("Неможливо видалити категорію, яка містить підкатегорії.");
+            throw new InvalidOperationException(localizer["Category_HasSubcategories"].Value);
 
         if (await context.Products.AnyAsync(p => p.CategoryId == id, cancellationToken))
-            throw new InvalidOperationException("Неможливо видалити категорію, яка містить товари.");
+            throw new InvalidOperationException(localizer["Category_HasProducts"].Value);
 
         context.Categories.Remove(entity);
         await context.SaveChangesAsync(cancellationToken);
@@ -92,7 +96,7 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
             .AnyAsync(c => c.UrlSlug == slug && c.Id != exceptId, cancellationToken);
 
         if (taken)
-            throw new InvalidOperationException($"Категорія зі slug '{slug}' вже існує.");
+            throw new InvalidOperationException(localizer["Category_SlugAlreadyExists"].Value);
     }
 
     private async Task EnsureParentExistsAsync(long? parentId, CancellationToken cancellationToken)
@@ -101,7 +105,7 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
             return;
 
         if (!await context.Categories.AnyAsync(c => c.Id == parentId, cancellationToken))
-            throw new InvalidOperationException("Батьківську категорію не знайдено.");
+            throw new InvalidOperationException(localizer["Category_ParentNotFound"].Value);
     }
 
     // Нова батьківська категорія не може бути самою категорією або її нащадком
@@ -111,7 +115,7 @@ public class CategoryService(IAppDbContext context, CategoryMapper categoryMappe
         while (currentId is not null)
         {
             if (currentId == id)
-                throw new InvalidOperationException("Категорія не може бути вкладена сама в себе або у свою підкатегорію.");
+                throw new InvalidOperationException(localizer["Category_SelfOrDescendantCycle"].Value);
 
             currentId = await context.Categories
                 .Where(c => c.Id == currentId)

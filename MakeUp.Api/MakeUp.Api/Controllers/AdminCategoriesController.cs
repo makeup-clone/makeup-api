@@ -3,8 +3,10 @@ using Application.Models;
 using Application.Models.Categories;
 using Domain.Constants;
 using FluentValidation;
+using Application.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MakeUp.Api.Controllers;
 
@@ -13,7 +15,8 @@ namespace MakeUp.Api.Controllers;
 [Authorize(Roles = Roles.Admin)]
 public class AdminCategoriesController(
     ICategoryService categoryService,
-    IValidator<CategoryCreateModel> createValidator) : ControllerBase
+    IValidator<CategoryCreateModel> createValidator,
+    IStringLocalizer<SharedResources> localizer) : ControllerBase
 {
     //[HttpGet]
     //public async Task<ActionResult<List<CategoryModel>>> GetAll(CancellationToken cancellationToken)
@@ -25,7 +28,7 @@ public class AdminCategoriesController(
     public async Task<ActionResult<CategoryModel>> GetById(long id, CancellationToken cancellationToken)
     {
         var category = await categoryService.GetCategoryByIdAsync(id, cancellationToken);
-        return category is null ? NotFound(new { message = "Категорію не знайдено." }) : Ok(category);
+        return category is null ? NotFound(new { message = localizer["AdminCategory_NotFound"].Value }) : Ok(category);
     }
 
     [HttpPost]
@@ -56,7 +59,7 @@ public class AdminCategoriesController(
         try
         {
             var updated = await categoryService.UpdateCategoryAsync(id, model, cancellationToken);
-            return updated is null ? NotFound(new { message = "Категорію не знайдено." }) : Ok(updated);
+            return updated is null ? NotFound(new { message = localizer["AdminCategory_NotFound"].Value }) : Ok(updated);
         }
         catch (InvalidOperationException ex)
         {
@@ -70,7 +73,7 @@ public class AdminCategoriesController(
         try
         {
             var deleted = await categoryService.DeleteCategoryAsync(id, cancellationToken);
-            return deleted ? NoContent() : NotFound(new { message = "Категорію не знайдено." });
+            return deleted ? NoContent() : NotFound(new { message = localizer["AdminCategory_NotFound"].Value });
         }
         catch (InvalidOperationException ex)
         {

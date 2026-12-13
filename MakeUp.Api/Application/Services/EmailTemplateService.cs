@@ -1,36 +1,47 @@
-﻿using Application.Interfaces;
+﻿using System.Globalization;
+using Application.Interfaces;
+using Application.Resources;
+using Microsoft.Extensions.Localization;
 
 namespace Application.Services;
 
-public class EmailTemplateService : IEmailTemplateService
+public class EmailTemplateService(IStringLocalizer<SharedResources> localizer) : IEmailTemplateService
 {
     public string BuildEmailConfirmationHtml(string code, int expiresInMinutes)
     {
         return BuildCodeCardHtml(
-            "Підтвердження електронної пошти",
-            "Використайте цей одноразовий код, щоб підтвердити вашу адресу електронної пошти:",
+            localizer["EmailTemplate_ConfirmEmail_Title"].Value,
+            localizer["EmailTemplate_ConfirmEmail_Lead"].Value,
             code,
             expiresInMinutes,
-            "Якщо ви не запитували цей код, просто проігноруйте лист — ваш акаунт залишається в безпеці.");
+            localizer["EmailTemplate_ConfirmEmail_Ignore"].Value);
     }
 
     public string BuildPasswordResetHtml(string code, int expiresInMinutes)
     {
         return BuildCodeCardHtml(
-            "Відновлення пароля",
-            "Використайте цей одноразовий код, щоб встановити новий пароль для вашого акаунта:",
+            localizer["EmailTemplate_PasswordReset_Title"].Value,
+            localizer["EmailTemplate_PasswordReset_Lead"].Value,
             code,
             expiresInMinutes,
-            "Якщо ви не запитували відновлення пароля, просто проігноруйте цей лист.");
+            localizer["EmailTemplate_PasswordReset_Ignore"].Value);
     }
 
-    private static string BuildCodeCardHtml(
+    private string BuildCodeCardHtml(
         string title,
         string leadText,
         string code,
         int expiresInMinutes,
         string ignoreText)
     {
+
+        var htmlLang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "uk" or "en"
+            ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+            : localizer["EmailTemplate_HtmlLang"].Value;
+
+        var expiresText = localizer["EmailTemplate_CodeExpiresInMinutes", expiresInMinutes].Value;
+        var footerText = localizer["EmailTemplate_AutoMessageFooter"].Value;
+
         return
         $"""
         <!DOCTYPE html>
@@ -65,7 +76,7 @@ public class EmailTemplateService : IEmailTemplateService
                   <tr>
                     <td style="padding:0 32px 24px 32px;">
                       <p style="margin:0 0 10px 0; font-size:14px; line-height:20px; color:#4b5563;">
-                        Код дійсний протягом <strong>{expiresInMinutes} хвилин</strong>.
+                        {expiresText}
                       </p>
                       <p style="margin:0; font-size:13px; line-height:20px; color:#6b7280;">
                         {ignoreText}
@@ -75,7 +86,7 @@ public class EmailTemplateService : IEmailTemplateService
                   <tr>
                     <td style="padding:16px 32px; background-color:#f9fafb; border-top:1px solid #e5e7eb;">
                       <p style="margin:0; font-size:12px; line-height:18px; color:#9ca3af;">
-                        Це автоматичне повідомлення, відповідати на нього не потрібно.
+                       {footerText}
                       </p>
                     </td>
                   </tr>
