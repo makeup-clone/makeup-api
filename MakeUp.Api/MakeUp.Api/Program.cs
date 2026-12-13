@@ -47,7 +47,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     var supportedCultures = new[]{
         new CultureInfo("uk"),
-        new CultureInfo("es")
+        new CultureInfo("en")
     };
 
     options.DefaultRequestCulture = new RequestCulture("uk");
@@ -168,9 +168,6 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
-
-    var localizationOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value;
-    app.UseRequestLocalization(localizationOptions);
 }
 
 // Інваріантна культура: десяткові числа з форм (ціни) парсяться з крапкою незалежно від локалі сервера
@@ -180,6 +177,9 @@ app.UseRequestLocalization(new RequestLocalizationOptions
     SupportedCultures = [CultureInfo.InvariantCulture],
     SupportedUICultures = [CultureInfo.InvariantCulture],
 });
+
+var localizationOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value;
+app.UseRequestLocalization(localizationOptions);
 
 app.UseCors("AllowReactApp");
 
