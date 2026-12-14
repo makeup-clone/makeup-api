@@ -3,8 +3,10 @@ using Application.Models;
 using Application.Models.Products.Admin;
 using Domain.Constants;
 using FluentValidation;
+using Application.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MakeUp.Api.Controllers;
 
@@ -13,7 +15,8 @@ namespace MakeUp.Api.Controllers;
 [Authorize(Roles = Roles.Admin)]
 public class AdminProductsController(
     IAdminProductService productService,
-    IValidator<ProductUpsertModel> validator) : ControllerBase
+    IValidator<ProductUpsertModel> validator,
+    IStringLocalizer<SharedResources> localizer) : ControllerBase
 {
     private const long MaxRequestBytes = 120 * 1024 * 1024;
 
@@ -27,7 +30,7 @@ public class AdminProductsController(
     public async Task<ActionResult<AdminProductModel>> GetById(long id, CancellationToken cancellationToken)
     {
         var product = await productService.GetProductByIdAsync(id, cancellationToken);
-        return product is null ? NotFound(new { message = "Товар не знайдено." }) : Ok(product);
+        return product is null ? NotFound(new { message = localizer["AdminProduct_NotFound"].Value }) : Ok(product);
     }
 
     [HttpPost]
@@ -63,7 +66,7 @@ public class AdminProductsController(
         try
         {
             var updated = await productService.UpdateProductAsync(id, model, cancellationToken);
-            return updated is null ? NotFound(new { message = "Товар не знайдено." }) : Ok(updated);
+            return updated is null ? NotFound(new { message = localizer["AdminProduct_NotFound"].Value }) : Ok(updated);
         }
         catch (InvalidOperationException ex)
         {
@@ -75,6 +78,6 @@ public class AdminProductsController(
     public async Task<IActionResult> Delete(long id, CancellationToken cancellationToken)
     {
         var deleted = await productService.DeleteProductAsync(id, cancellationToken);
-        return deleted ? NoContent() : NotFound(new { message = "Товар не знайдено." });
+        return deleted ? NoContent() : NotFound(new { message = localizer["AdminProduct_NotFound"].Value });
     }
 }

@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AdminCategory_NotFound" xml:space="preserve">
+    <value>Category not found.</value>
+  </data>
+  <data name="AdminProduct_BrandNotFound" xml:space="preserve">
+    <value>Brand not found.</value>
+  </data>
+  <data name="AdminProduct_CategoryNotFound" xml:space="preserve">
+    <value>Category not found.</value>
+  </data>
+  <data name="AdminProduct_ImageNotBelongsToProduct" xml:space="preserve">
+    <value>The image does not belong to this product.</value>
+  </data>
+  <data name="AdminProduct_NotFound" xml:space="preserve">
+    <value>Product not found.</value>
+  </data>
+  <data name="AdminProduct_SlugAlreadyExists" xml:space="preserve">
+    <value>A product with slug '{0}' already exists.</value>
+  </data>
+  <data name="AdminProduct_VariantNotBelongsToProduct" xml:space="preserve">
+    <value>The variant does not belong to this product.</value>
+  </data>
+  <data name="Auth_EmailAlreadyExists" xml:space="preserve">
+    <value>A user with this email already exists.</value>
+  </data>
+  <data name="Auth_GoogleEmailNotVerified" xml:space="preserve">
+    <value>Email is not verified in the Google account.</value>
+  </data>
+  <data name="Auth_GoogleLinkFailed" xml:space="preserve">
+    <value>Failed to link Google account to the user: {0}</value>
+  </data>
+  <data name="Auth_GoogleLoginSuccess" xml:space="preserve">
+    <value>Signed in with Google successfully</value>
+  </data>
+  <data name="Auth_InvalidCodeOrEmail" xml:space="preserve">
+    <value>Invalid code or email.</value>
+  </data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve">
+    <value>Invalid email or password.</value>
+  </data>
+  <data name="Auth_InvalidOrExpiredCode" xml:space="preserve">
+    <value>Invalid or expired verification code.</value>
+  </data>
+  <data name="Auth_InvalidPasswordResetData" xml:space="preserve">
+    <value>Invalid password reset data.</value>
+  </data>
+  <data name="Auth_InvalidRefreshToken" xml:space="preserve">
+    <value>Invalid refresh token.</value>
+  </data>
+  <data name="Auth_LoginSuccess" xml:space="preserve">
+    <value>Login successful</value>
+  </data>
+  <data name="Auth_LogoutSuccess" xml:space="preserve">
+    <value>Logged out successfully</value>
+  </data>
+  <data name="Auth_PasswordChangeFailed" xml:space="preserve">
+    <value>An error occurred while changing the password: {0}</value>
+  </data>
+  <data name="Auth_PasswordResetCodeSent" xml:space="preserve">
+    <value>If the specified email is registered, a password reset code has been sent.</value>
+  </data>
+  <data name="Auth_PasswordResetEmailSubject" xml:space="preserve">
+    <value>Password reset code</value>
+  </data>
+  <data name="Auth_PasswordResetSuccess" xml:space="preserve">
+    <value>Password updated successfully.</value>
+  </data>
+  <data name="Auth_RefreshTokenExpired" xml:space="preserve">
+    <value>Refresh token has expired.</value>
+  </data>
+  <data name="Auth_RefreshTokenInvalid" xml:space="preserve">
+    <value>Invalid refresh token.</value>
+  </data>
+  <data name="Auth_RefreshTokenMissing" xml:space="preserve">
+    <value>Refresh token is missing.</value>
+  </data>
+  <data name="Auth_RegisterSuccess" xml:space="preserve">
+    <value>Registration successful</value>
+  </data>
+  <data name="Auth_RoleAssignFailed" xml:space="preserve">
+    <value>An error occurred while assigning a role: {0}</value>
+  </data>
+  <data name="Auth_UserCreateFailed" xml:space="preserve">
+    <value>An error occurred while creating a new user: {0}</value>
+  </data>
+  <data name="Auth_UserNotFoundOrInactive" xml:space="preserve">
+    <value>User not found or account is inactive.</value>
+  </data>
+  <data name="Category_CircularReference" xml:space="preserve">
+    <value>A category cannot be nested inside itself or its own subcategory.</value>
+  </data>
+  <data name="Category_HasProducts" xml:space="preserve">
+    <value>Cannot delete a category that contains products.</value>
+  </data>
+  <data name="Category_HasSubcategories" xml:space="preserve">
+    <value>Cannot delete a category that contains subcategories.</value>
+  </data>
+  <data name="Category_ParentNotFound" xml:space="preserve">
+    <value>Parent category not found.</value>
+  </data>
+  <data name="Category_SlugAlreadyExists" xml:space="preserve">
+    <value>A category with slug '{0}' already exists.</value>
+  </data>
+  <data name="EmailTemplate_CodeValidity" xml:space="preserve">
+    <value>The code is valid for {0} min.</value>
+  </data>
+  <data name="EmailTemplate_ConfirmEmail_Ignore" xml:space="preserve">
+    <value>If you did not request this code, simply ignore this email — your account remains safe.</value>
+  </data>
+  <data name="EmailTemplate_ConfirmEmail_Lead" xml:space="preserve">
+    <value>Use this one-time code to verify your email address:</value>
+  </data>
+  <data name="EmailTemplate_ConfirmEmail_Title" xml:space="preserve">
+    <value>Email Verification</value>
+  </data>
+  <data name="EmailTemplate_FooterAutoMessage" xml:space="preserve">
+    <value>This is an automated message, please do not reply.</value>
+  </data>
+  <data name="EmailTemplate_HtmlLang" xml:space="preserve">
+    <value>en</value>
+  </data>
+  <data name="EmailTemplate_ResetPassword_Ignore" xml:space="preserve">
+    <value>If you did not request a password reset, simply ignore this email.</value>
+  </data>
+  <data name="EmailTemplate_ResetPassword_Lead" xml:space="preserve">
+    <value>Use this one-time code to set a new password for your account:</value>
+  </data>
+  <data name="EmailTemplate_ResetPassword_Title" xml:space="preserve">
+    <value>Password Reset</value>
+  </data>
+  <data name="EmailVerification_CodeSentIfEligible" xml:space="preserve">
+    <value>If the specified email is registered and not yet verified, a code has been sent.</value>
+  </data>
+  <data name="EmailVerification_ConfirmedSuccess" xml:space="preserve">
+    <value>Email address verified successfully.</value>
+  </data>
+  <data name="EmailVerification_ConfirmStatusFailed" xml:space="preserve">
+    <value>Failed to update the user's email verification status.</value>
+  </data>
+  <data name="EmailVerification_EmailSubject" xml:space="preserve">
+    <value>Email verification code</value>
+  </data>
+  <data name="EmailVerification_InvalidOrExpiredCode" xml:space="preserve">
+    <value>Invalid or expired verification code.</value>
+  </data>
+  <data name="TestImage_DeleteSuccess" xml:space="preserve">
+    <value>Deletion of file '{0}' completed successfully.</value>
+  </data>
+  <data name="TestImage_FileNameNotSpecified" xml:space="preserve">
+    <value>File name is not specified.</value>
+  </data>
+  <data name="TestImage_FileNotFoundOrAlreadyDeleted" xml:space="preserve">
+    <value>File not found or has already been deleted.</value>
+  </data>
+  <data name="TestImage_FileNotSelected" xml:space="preserve">
+    <value>No file selected.</value>
+  </data>
+  <data name="TestImage_RequestCancelled" xml:space="preserve">
+    <value>The request was cancelled by the client.</value>
+  </data>
+  <data name="TestImage_UploadedWebpSuccess" xml:space="preserve">
+    <value>Image uploaded and saved in WebP format successfully.</value>
+  </data>
+</root>

@@ -1,12 +1,15 @@
 ﻿using Application.Interfaces;
 using Application.Models;
+using Application.Resources;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MakeUp.Api.Controllers
 {
     [Route("api/auth/")]
     [ApiController]
-    public class EmailVerificationController(IEmailVerificationService emailVerificationService) : ControllerBase
+    public class EmailVerificationController(IEmailVerificationService emailVerificationService,
+        IStringLocalizer<SharedResources> localizer) : ControllerBase
     {
         [HttpPost("request-code")]
         public async Task<IActionResult> RequestCode([FromBody] EmailVerificationCodeModel model, CancellationToken cancellationToken)
@@ -15,7 +18,7 @@ namespace MakeUp.Api.Controllers
 
             return Ok(new
             {
-                message = "Якщо вказана пошта зареєстрована та ще не підтверджена, код надіслано."
+                message = localizer["EmailVerification_CodeSentIfEligible"].Value
             });
         }
 
@@ -28,9 +31,9 @@ namespace MakeUp.Api.Controllers
                 cancellationToken);
 
             if (!isConfirmed)
-                return BadRequest(new { message = "Невірний або прострочений код підтвердження." });
+                return BadRequest(new { message = localizer["EmailVerification_InvalidOrExpiredCode"].Value });
 
-            return Ok(new { message = "Електронну пошту успішно підтверджено." });
+            return Ok(new { message = localizer["EmailVerification_ConfirmedSuccess"].Value });
         }
     }
 }

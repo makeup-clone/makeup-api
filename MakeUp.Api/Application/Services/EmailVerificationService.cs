@@ -1,8 +1,10 @@
 ﻿using Application.Interfaces;
+using Application.Resources;
 using Domain.Constants;
 using Domain.Entities.Identity;
 using Domain.Enums;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace Application.Services;
 
@@ -10,7 +12,8 @@ public class EmailVerificationService(
     UserManager<UserEntity> userManager,
     IVerificationCodeService verificationCodeService,
     IEmailService emailService,
-    IEmailTemplateService emailTemplateService) : IEmailVerificationService
+    IEmailTemplateService emailTemplateService,
+    IStringLocalizer<SharedResources> localizer) : IEmailVerificationService
 {
     public async Task RequestCodeAsync(string email, CancellationToken cancellationToken = default)
     {
@@ -33,7 +36,7 @@ public class EmailVerificationService(
 
         await emailService.SendAsync(
             user.Email!,
-            "Код підтвердження пошти",
+            localizer["EmailVerification_EmailSubject"].Value,
             htmlBody,
             cancellationToken);
     }

@@ -1,11 +1,14 @@
 ﻿using Application.Interfaces;
+using Application.Resources;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MakeUp.Api.Controllers;
 
 [Route("api/[controller]/[action]")]
 [ApiController]
-public class TestImageController(IImageService imageService) : ControllerBase
+public class TestImageController(IImageService imageService, 
+    IStringLocalizer<SharedResources> localizer) : ControllerBase
 {
     /// <summary>
     /// Завантаження та ресайз зображення
@@ -15,7 +18,7 @@ public class TestImageController(IImageService imageService) : ControllerBase
     {
         if (file == null || file.Length == 0)
         {
-            return BadRequest("Файл не вибрано.");
+            return BadRequest(localizer["TestImage_FileNotSelected"].Value);
         }
 
         try
@@ -27,7 +30,7 @@ public class TestImageController(IImageService imageService) : ControllerBase
 
             return Ok(new
             {
-                Message = "Зображення успішно завантажено та збережено у форматі WebP.",
+                Message = localizer["TestImage_UploadedWebpSuccess"].Value,
                 FileName = fileName
             });
         }
@@ -49,11 +52,11 @@ public class TestImageController(IImageService imageService) : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(fileName))
         {
-            return BadRequest("Назву файлу не вказано.");
+            return BadRequest(localizer["TestImage_FileNameNotSpecified"].Value);
         }
 
         if (imageService.DeleteImage(fileName))
-            return Ok(new { Message = $"Видалення файлу '{fileName}' успішно завершена." });
-        else return BadRequest("Файл не знайдено або його вже було видалено.");
+            return Ok(new { Message = localizer["TestImage_DeleteSuccess"].Value });
+        else return BadRequest(localizer["TestImage_FileNotFoundOrAlreadyDeleted"].Value);
     }
 }
