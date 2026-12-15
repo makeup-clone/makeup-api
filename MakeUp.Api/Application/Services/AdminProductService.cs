@@ -101,7 +101,7 @@ public class AdminProductService(
         await EnsureReferencesAsync(model, id, cancellationToken);
         ApplyFields(model, entity);
 
-        // Варіанти: оновити наявні, створити нові, видалити відсутні
+        // Варіанти: оновити наявні, створити нові, відсутні — soft delete
         var existingVariants = entity.Variants.ToDictionary(v => v.Id);
         if (model.Variants.Any(v => v.Id is not null && !existingVariants.ContainsKey(v.Id.Value)))
             throw new InvalidOperationException(localizer["AdminProduct_VariantNotBelongsToProduct"].Value);
@@ -123,6 +123,7 @@ public class AdminProductService(
         if (model.ExistingImageIds.Any(imageId => !existingImages.ContainsKey(imageId)))
             throw new InvalidOperationException(localizer["AdminProduct_ImageNotBelongsToProduct"].Value);
 
+        // Прибрані зображення позначаються IsDeleted, файли лишаються на диску
         var removedImages = entity.ProductImages.Where(i => !model.ExistingImageIds.Contains(i.Id)).ToList();
         foreach (var removed in removedImages)
             context.ProductImages.Remove(removed);
@@ -142,34 +143,29 @@ public class AdminProductService(
             throw;
         }
 
-        DeleteFiles(removedImages.Select(i => i.ImageUrl));
-
         return await GetProductByIdAsync(id, cancellationToken);
     }
 
+    // Soft delete: товар і пов'язані записи позначаються IsDeleted, файли зображень лишаються на диску
     public async Task<bool> DeleteProductAsync(long id, CancellationToken cancellationToken = default)
     {
         var entity = await context.Products
             .Include(p => p.ProductImages)
             .Include(p => p.Variants)
-            .Include(p => p.AttributeValues)
+            .Include(p => p.Reviews)
             .AsSplitQuery()
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
 
         if (entity is null)
             return false;
 
-        var files = entity.ProductImages.Select(i => i.ImageUrl)
-            .Concat(entity.Variants.Where(v => v.ImageUrl != null).Select(v => v.ImageUrl!))
-            .ToList();
-
-        // Зв'язки з атрибутами мають складений ключ (SetNull у БД неможливий) — видаляємо явно.
-        // Зображення, варіанти, відгуки, кошики й обране видаляються каскадно.
-        context.ProductAttributeValues.RemoveRange(entity.AttributeValues);
+        // Зображення, варіанти й відгуки позначаються видаленими каскадно (вони завантажені).
+        // Зв'язки з атрибутами не змінюються — їх приховує фільтр за видаленим товаром.
+        context.Carts.RemoveRange(await context.Carts.Where(c => c.ProductId == id).ToListAsync(cancellationToken));
+        context.Favorites.RemoveRange(await context.Favorites.Where(f => f.ProductId == id).ToListAsync(cancellationToken));
         context.Products.Remove(entity);
         await context.SaveChangesAsync(cancellationToken);
 
-        DeleteFiles(files);
         return true;
     }
 
@@ -243,7 +239,7 @@ public class AdminProductService(
         return uploaded;
     }
 
-    // Видаляє лише файли з нашої папки зображень; зовнішні URL (seed) не чіпаємо
+    // Прибирає лише щойно завантажені файли при помилці збереження; зовнішні URL (seed) не чіпаємо
     private void DeleteFiles(IEnumerable<string> urls)
     {
         var localPrefix = imageService.BuildImageUrl(string.Empty);

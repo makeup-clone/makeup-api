@@ -141,7 +141,7 @@ public static class DbSeeder
         // Отримуємо всі існуючі UrlSlug з бази в HashSet 
         //Використовуємо HashSet для швидкого пошуку за O(1)
         var existingSlugs = new HashSet<string>(
-            await dbContext.Categories.Select(c => c.UrlSlug).ToListAsync(),
+            await dbContext.Categories.IgnoreQueryFilters().Select(c => c.UrlSlug).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
 
@@ -197,7 +197,7 @@ public static class DbSeeder
         }
 
         var existingNames = new HashSet<string>(
-            await dbContext.Brands.Select(b => b.Name).ToListAsync(),
+            await dbContext.Brands.IgnoreQueryFilters().Select(b => b.Name).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newBrands = new List<BrandEntity>();
@@ -232,7 +232,7 @@ public static class DbSeeder
         }
 
         var existingNames = new HashSet<string>(
-            await dbContext.Products.Select(b => b.Name).ToListAsync(),
+            await dbContext.Products.IgnoreQueryFilters().Select(b => b.Name).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newProducts = new List<ProductEntity>();
@@ -272,7 +272,7 @@ public static class DbSeeder
         }
 
         var existingReviewKeys = new HashSet<string>(
-            await dbContext.Reviews
+            await dbContext.Reviews.IgnoreQueryFilters()
                 .Select(r => $"{r.UserId}_{r.ProductId}")
                 .ToListAsync()
         );
@@ -332,7 +332,7 @@ public static class DbSeeder
         }
 
         var existingNames = new HashSet<string>(
-            await dbContext.ProductAttributes.Select(p => p.Name).ToListAsync(),
+            await dbContext.ProductAttributes.IgnoreQueryFilters().Select(p => p.Name).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newProductAttributes = new List<ProductAttributeEntity>();
@@ -368,7 +368,7 @@ public static class DbSeeder
         }
 
         var existingKeys = new HashSet<string>(
-            await dbContext.AttributeValues.Select(v => $"{v.ProductAttributeId}_{v.Value}").ToListAsync(),
+            await dbContext.AttributeValues.IgnoreQueryFilters().Select(v => $"{v.ProductAttributeId}_{v.Value}").ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newAttributeValues = new List<AttributeValueEntity>();
@@ -405,7 +405,7 @@ public static class DbSeeder
         }
 
         var existingKeys = new HashSet<string>(
-            await dbContext.ProductAttributeValues.Select(v => $"{v.ProductId}_{v.AttributeValueId}").ToListAsync()
+            await dbContext.ProductAttributeValues.IgnoreQueryFilters().Select(v => $"{v.ProductId}_{v.AttributeValueId}").ToListAsync()
         );
         var newProductAttributeValues = new List<ProductAttributeValueEntity>();
 
@@ -441,7 +441,7 @@ public static class DbSeeder
         }
 
         var existingKeys = new HashSet<string>(
-            await dbContext.ProductVariants.Select(v => $"{v.ProductId}_{v.Sku}").ToListAsync(),
+            await dbContext.ProductVariants.IgnoreQueryFilters().Select(v => $"{v.ProductId}_{v.Sku}").ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newProductVariants = new List<ProductVariantEntity>();
