@@ -117,35 +117,134 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AdminCategory_NameMaxLength" xml:space="preserve">
+    <value>Назва не повинна перевищувати {0} символів.</value>
+  </data>
+  <data name="AdminCategory_NameRequired" xml:space="preserve">
+    <value>Назва є обов'язковою.</value>
+  </data>
   <data name="AdminCategory_NotFound" xml:space="preserve">
     <value>Категорію не знайдено.</value>
+  </data>
+  <data name="AdminCategory_ParentIdMinValue" xml:space="preserve">
+    <value>Id батьківської категорії має бути більшим за {0}.</value>
+  </data>
+  <data name="AdminCategory_PriorityMinValue" xml:space="preserve">
+    <value>Пріоритет не може бути меншим за {0}.</value>
+  </data>
+  <data name="AdminCategory_SlugInvalidFormat" xml:space="preserve">
+    <value>Slug може містити лише малі латинські літери, цифри та дефіси.</value>
+  </data>
+  <data name="AdminCategory_SlugMaxLength" xml:space="preserve">
+    <value>Slug не повинен перевищувати {0} символів.</value>
+  </data>
+  <data name="AdminCategory_SlugRequired" xml:space="preserve">
+    <value>Slug є обов'язковим.</value>
   </data>
   <data name="AdminProduct_BrandNotFound" xml:space="preserve">
     <value>Бренд не знайдено.</value>
   </data>
+  <data name="AdminProduct_BrandRequired" xml:space="preserve">
+    <value>Оберіть бренд.</value>
+  </data>
   <data name="AdminProduct_CategoryNotFound" xml:space="preserve">
     <value>Категорію не знайдено.</value>
+  </data>
+  <data name="AdminProduct_CategoryRequired" xml:space="preserve">
+    <value>Оберіть категорію.</value>
+  </data>
+  <data name="AdminProduct_DescriptionMaxLength" xml:space="preserve">
+    <value>Опис не повинен перевищувати {0} символів.</value>
+  </data>
+  <data name="AdminProduct_DirectionsForUseMaxLength" xml:space="preserve">
+    <value>Спосіб застосування не повинен перевищувати {0} символів.</value>
+  </data>
+  <data name="AdminProduct_DuplicateImageIds" xml:space="preserve">
+    <value>Id зображень не повинні повторюватися.</value>
+  </data>
+  <data name="AdminProduct_DuplicateVariantSku" xml:space="preserve">
+    <value>SKU варіантів не повинні повторюватися.</value>
+  </data>
+  <data name="AdminProduct_ImageMaxSizeMb" xml:space="preserve">
+    <value>Розмір зображення має бути до {0} МБ.</value>
   </data>
   <data name="AdminProduct_ImageNotBelongsToProduct" xml:space="preserve">
     <value>Зображення не належить цьому товару.</value>
   </data>
+  <data name="AdminProduct_InvalidImageType" xml:space="preserve">
+    <value>Файл має бути зображенням.</value>
+  </data>
+  <data name="AdminProduct_MaxImagesExceeded" xml:space="preserve">
+    <value>Не більше {0} зображень на товар.</value>
+  </data>
+  <data name="AdminProduct_NameMaxLength" xml:space="preserve">
+    <value>Назва не повинна перевищувати {0} символів.</value>
+  </data>
+  <data name="AdminProduct_NameRequired" xml:space="preserve">
+    <value>Назва є обов'язковою.</value>
+  </data>
   <data name="AdminProduct_NotFound" xml:space="preserve">
     <value>Товар не знайдено.</value>
+  </data>
+  <data name="AdminProduct_ShortDescriptionMaxLength" xml:space="preserve">
+    <value>Короткий опис не повинен перевищувати {0} символів.</value>
   </data>
   <data name="AdminProduct_SlugAlreadyExists" xml:space="preserve">
     <value>Товар зі slug '{0}' вже існує.</value>
   </data>
+  <data name="AdminProduct_SlugInvalidFormat" xml:space="preserve">
+    <value>Slug може містити лише малі латинські літери, цифри та дефіси.</value>
+  </data>
+  <data name="AdminProduct_SlugMaxLength" xml:space="preserve">
+    <value>Slug не повинен перевищувати {0} символів.</value>
+  </data>
+  <data name="AdminProduct_SlugRequired" xml:space="preserve">
+    <value>Slug є обов'язковим.</value>
+  </data>
   <data name="AdminProduct_VariantNotBelongsToProduct" xml:space="preserve">
     <value>Варіант не належить цьому товару.</value>
   </data>
+  <data name="AdminProduct_VariantOldPriceMustBeGreater" xml:space="preserve">
+    <value>Стара ціна має бути більшою за поточну.</value>
+  </data>
+  <data name="AdminProduct_VariantPriceMinValue" xml:space="preserve">
+    <value>Ціна має бути більшою за {0}.</value>
+  </data>
+  <data name="AdminProduct_VariantQuantityMinValue" xml:space="preserve">
+    <value>Кількість не може бути меншою за {0}.</value>
+  </data>
+  <data name="AdminProduct_VariantSkuMaxLength" xml:space="preserve">
+    <value>SKU не повинен перевищувати {0} символів.</value>
+  </data>
+  <data name="AdminProduct_VariantSkuRequired" xml:space="preserve">
+    <value>SKU є обов'язковим.</value>
+  </data>
+  <data name="AdminProduct_VariantsRequired" xml:space="preserve">
+    <value>Додайте хоча б один варіант товару.</value>
+  </data>
+  <data name="AdminProduct_VariantVolumeMaxLength" xml:space="preserve">
+    <value>Об'єм не повинен перевищувати {0} символів.</value>
+  </data>
   <data name="Auth_EmailAlreadyExists" xml:space="preserve">
     <value>Користувач із такою електронною поштою вже існує.</value>
+  </data>
+  <data name="Auth_EmailMaxLength" xml:space="preserve">
+    <value>Email не повинен перевищувати {0} символів.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>Email є обов'язковим полем.</value>
+  </data>
+  <data name="Auth_FirstNameMaxLength" xml:space="preserve">
+    <value>Ім'я не повинно перевищувати {0} символів.</value>
   </data>
   <data name="Auth_GoogleEmailNotVerified" xml:space="preserve">
     <value>Пошта не підтверджена в Google акаунті.</value>
   </data>
   <data name="Auth_GoogleLinkFailed" xml:space="preserve">
     <value>Не вдалося прив'язати Google-акаунт до користувача: {0}</value>
+  </data>
+  <data name="Auth_GoogleLoginFailed" xml:space="preserve">
+    <value>Не вдалося виконати вхід через Google. Спробуйте ще раз.</value>
   </data>
   <data name="Auth_GoogleLoginSuccess" xml:space="preserve">
     <value>Успішний вхід через Google</value>
@@ -156,6 +255,9 @@
   <data name="Auth_InvalidCredentials" xml:space="preserve">
     <value>Невірний email або пароль.</value>
   </data>
+  <data name="Auth_InvalidEmail" xml:space="preserve">
+    <value>Введіть коректну електронну адресу.</value>
+  </data>
   <data name="Auth_InvalidOrExpiredCode" xml:space="preserve">
     <value>Невірний або прострочений код підтвердження.</value>
   </data>
@@ -164,6 +266,9 @@
   </data>
   <data name="Auth_InvalidRefreshToken" xml:space="preserve">
     <value>Невалідний refresh-токен.</value>
+  </data>
+  <data name="Auth_LastNameMaxLength" xml:space="preserve">
+    <value>Прізвище не повинно перевищувати {0} символів.</value>
   </data>
   <data name="Auth_LoginSuccess" xml:space="preserve">
     <value>Успішний вхід</value>
@@ -174,6 +279,18 @@
   <data name="Auth_PasswordChangeFailed" xml:space="preserve">
     <value>Сталася помилка при зміні пароля: {0}</value>
   </data>
+  <data name="Auth_PasswordDigitRequired" xml:space="preserve">
+    <value>Пароль повинен містити хоча б одну цифру.</value>
+  </data>
+  <data name="Auth_PasswordMaxLength" xml:space="preserve">
+    <value>Пароль занадто довгий.</value>
+  </data>
+  <data name="Auth_PasswordMinLength" xml:space="preserve">
+    <value>Пароль має містити щонайменше {0} символів.</value>
+  </data>
+  <data name="Auth_PasswordRequired" xml:space="preserve">
+    <value>Пароль є обов'язковим полем.</value>
+  </data>
   <data name="Auth_PasswordResetCodeSent" xml:space="preserve">
     <value>Якщо вказана пошта зареєстрована, код для відновлення пароля надіслано.</value>
   </data>
@@ -182,6 +299,9 @@
   </data>
   <data name="Auth_PasswordResetSuccess" xml:space="preserve">
     <value>Пароль успішно оновлено.</value>
+  </data>
+  <data name="Auth_PasswordUppercaseRequired" xml:space="preserve">
+    <value>Пароль повинен містити хоча б одну велику латинську літеру.</value>
   </data>
   <data name="Auth_RefreshTokenExpired" xml:space="preserve">
     <value>Термін дії refresh-токена вичерпано.</value>

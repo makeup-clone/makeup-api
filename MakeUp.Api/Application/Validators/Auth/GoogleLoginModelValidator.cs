@@ -1,13 +1,15 @@
 ﻿using Application.Models;
+using Application.Resources;
 using FluentValidation;
+using Microsoft.Extensions.Localization;
 
 namespace Application.Validators.Auth;
 
 public class GoogleLoginModelValidator : AbstractValidator<GoogleLoginModel>
 {
-    public GoogleLoginModelValidator()
+    public GoogleLoginModelValidator(IStringLocalizer<SharedResources> localizer)
     {
         RuleFor(x => x.GoogleIdToken)
-            .NotEmpty().WithMessage("Не вдалося виконати вхід через Google. Спробуйте ще раз.");
+            .NotEmpty().WithMessage(localizer["Auth_GoogleLoginFailed"]);
     }
 }
