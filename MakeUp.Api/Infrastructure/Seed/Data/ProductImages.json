@@ -1,0 +1,77 @@
+[
+  {
+    "ImageUrl": "prod-1.webp",
+    "Priority": 1,
+    "ProductId": 1
+  },
+  {
+    "ImageUrl": "prod-2.webp",
+    "Priority": 1,
+    "ProductId": 2
+  },
+  {
+    "ImageUrl": "prod-3.webp",
+    "Priority": 1,
+    "ProductId": 3
+  },
+  {
+    "ImageUrl": "prod-4.webp",
+    "Priority": 1,
+    "ProductId": 4
+  },
+  {
+    "ImageUrl": "prod-5.webp",
+    "Priority": 1,
+    "ProductId": 5
+  },
+  {
+    "ImageUrl": "prod-6.webp",
+    "Priority": 1,
+    "ProductId": 6
+  },
+  {
+    "ImageUrl": "prod-7.webp",
+    "Priority": 1,
+    "ProductId": 7
+  },
+  {
+    "ImageUrl": "prod-8.webp",
+    "Priority": 1,
+    "ProductId": 8
+  },
+  {
+    "ImageUrl": "prod-9.webp",
+    "Priority": 1,
+    "ProductId": 9
+  },
+  {
+    "ImageUrl": "prod-10.webp",
+    "Priority": 1,
+    "ProductId": 10
+  },
+  {
+    "ImageUrl": "prod-11.webp",
+    "Priority": 1,
+    "ProductId": 11
+  },
+  {
+    "ImageUrl": "prod-12.webp",
+    "Priority": 1,
+    "ProductId": 12
+  },
+  {
+    "ImageUrl": "prod-13.webp",
+    "Priority": 1,
+    "ProductId": 13
+  },
+  {
+    "ImageUrl": "prod-14.webp",
+    "Priority": 1,
+    "ProductId": 14
+  },
+  {
+    "ImageUrl": "prod-15.webp",
+    "Priority": 1,
+    "ProductId": 15
+  }
+]

@@ -1,10 +1,137 @@
 [
   {
-    "ImageUrl": "https://u.makeup.com.ua/3/3h/3h8a2xsxeado.webp",
-    "Sku": "LOREAL-TEL-BLACK",
-    "Volume": "Black",
-    "Price": 416.00,
-    "Quantity": 25,
+    "ImageUrl": "https://placeholder.example/giorgio-armani-my-way-50ml.webp",
+    "Sku": "ARMANI-MYWAY-50ML",
+    "Volume": "50 мл",
+    "Price": 4350.00,
+    "OldPrice": null,
+    "Quantity": 20,
     "ProductId": 1
+  },
+  {
+    "ImageUrl": "https://placeholder.example/chanel-gabrielle-essence-35ml.webp",
+    "Sku": "CHANEL-GABESS-35ML",
+    "Volume": "35 мл",
+    "Price": 4682.00,
+    "OldPrice": null,
+    "Quantity": 15,
+    "ProductId": 2
+  },
+  {
+    "ImageUrl": "https://placeholder.example/dior-miss-dior-parfum-50ml.webp",
+    "Sku": "DIOR-MISSDIOR-50ML",
+    "Volume": "50 мл",
+    "Price": 5879.00,
+    "OldPrice": null,
+    "Quantity": 12,
+    "ProductId": 3
+  },
+  {
+    "ImageUrl": "https://placeholder.example/chanel-coco-mademoiselle-50ml.webp",
+    "Sku": "CHANEL-COCOMAD-50ML",
+    "Volume": "50 мл",
+    "Price": 5290.00,
+    "OldPrice": null,
+    "Quantity": 18,
+    "ProductId": 4
+  },
+  {
+    "ImageUrl": "https://placeholder.example/lancome-idole-25ml.webp",
+    "Sku": "LANCOME-IDOLE-25ML",
+    "Volume": "25 мл",
+    "Price": 3450.00,
+    "OldPrice": null,
+    "Quantity": 22,
+    "ProductId": 5
+  },
+  {
+    "ImageUrl": "https://placeholder.example/chloe-le-nectar-100ml.webp",
+    "Sku": "CHLOE-NECTAR-100ML",
+    "Volume": "100 мл",
+    "Price": 7600.00,
+    "OldPrice": null,
+    "Quantity": 10,
+    "ProductId": 6
+  },
+  {
+    "ImageUrl": "https://placeholder.example/armani-acqua-di-gio-30ml.webp",
+    "Sku": "ARMANI-ADG-30ML",
+    "Volume": "30 мл",
+    "Price": 4320.00,
+    "OldPrice": null,
+    "Quantity": 25,
+    "ProductId": 7
+  },
+  {
+    "ImageUrl": "https://placeholder.example/moschino-funny-100ml.webp",
+    "Sku": "MOSCHINO-FUNNY-100ML",
+    "Volume": "100 мл",
+    "Price": 4603.00,
+    "OldPrice": null,
+    "Quantity": 16,
+    "ProductId": 8
+  },
+  {
+    "ImageUrl": "https://placeholder.example/versace-eros-najim-50ml.webp",
+    "Sku": "VERSACE-NAJIM-50ML",
+    "Volume": "50 мл",
+    "Price": 4350.00,
+    "OldPrice": null,
+    "Quantity": 14,
+    "ProductId": 9
+  },
+  {
+    "ImageUrl": "https://placeholder.example/moschino-toy2-bubblegum-100ml.webp",
+    "Sku": "MOSCHINO-TOY2BG-100ML",
+    "Volume": "100 мл",
+    "Price": 3590.00,
+    "OldPrice": null,
+    "Quantity": 19,
+    "ProductId": 10
+  },
+  {
+    "ImageUrl": "https://placeholder.example/ck-euphoria-men-50ml.webp",
+    "Sku": "CK-EUPHORIAM-50ML",
+    "Volume": "50 мл",
+    "Price": 2939.00,
+    "OldPrice": null,
+    "Quantity": 21,
+    "ProductId": 11
+  },
+  {
+    "ImageUrl": "https://placeholder.example/lancome-la-vie-est-belle-30ml.webp",
+    "Sku": "LANCOME-LVEB-30ML",
+    "Volume": "30 мл",
+    "Price": 3220.00,
+    "OldPrice": null,
+    "Quantity": 24,
+    "ProductId": 12
+  },
+  {
+    "ImageUrl": "https://placeholder.example/ysl-mon-paris-50ml.webp",
+    "Sku": "YSL-MONPARIS-50ML",
+    "Volume": "50 мл",
+    "Price": 6728.00,
+    "OldPrice": null,
+    "Quantity": 11,
+    "ProductId": 13
+  },
+  {
+    "ImageUrl": "https://placeholder.example/dg-the-one-for-men-50ml.webp",
+    "Sku": "DG-THEONE-50ML",
+    "Volume": "50 мл",
+    "Price": 4069.00,
+    "OldPrice": null,
+    "Quantity": 17,
+    "ProductId": 14
+  },
+  {
+    "ImageUrl": "https://placeholder.example/ysl-libre-30ml.webp",
+    "Sku": "YSL-LIBRE-30ML",
+    "Volume": "30 мл",
+    "Price": 3990.00,
+    "OldPrice": 4690.00,
+    "Quantity": 13,
+    "ProductId": 15
   }
 ]
