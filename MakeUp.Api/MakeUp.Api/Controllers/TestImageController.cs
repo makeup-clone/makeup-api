@@ -40,7 +40,7 @@ public class TestImageController(IImageService imageService,
         }
         catch (OperationCanceledException)
         {
-            return StatusCode(499, "Запит було скасовано клієнтом.");
+            return StatusCode(499, localizer["TestImage_RequestCancelled"].Value);
         }
     }
 

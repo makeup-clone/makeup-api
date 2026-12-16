@@ -213,6 +213,12 @@
   <data name="AdminProduct_VariantQuantityMinValue" xml:space="preserve">
     <value>Кількість не може бути меншою за {0}.</value>
   </data>
+  <data name="AdminProduct_VariantsExpectedJsonObjectOrArray" xml:space="preserve">
+    <value>Очікується JSON-об'єкт або JSON-масив.</value>
+  </data>
+  <data name="AdminProduct_VariantsInvalidJson" xml:space="preserve">
+    <value>Поле Variants містить некоректний JSON.</value>
+  </data>
   <data name="AdminProduct_VariantSkuMaxLength" xml:space="preserve">
     <value>SKU не повинен перевищувати {0} символів.</value>
   </data>
@@ -372,6 +378,9 @@
   <data name="EmailVerification_ConfirmedSuccess" xml:space="preserve">
     <value>Електронну пошту успішно підтверджено.</value>
   </data>
+  <data name="EmailVerification_ConfirmEmailFailed" xml:space="preserve">
+    <value>Не вдалося оновити статус підтвердження пошти користувача.</value>
+  </data>
   <data name="EmailVerification_ConfirmStatusFailed" xml:space="preserve">
     <value>Не вдалося оновити статус підтвердження пошти користувача.</value>
   </data>
@@ -380,6 +389,12 @@
   </data>
   <data name="EmailVerification_InvalidOrExpiredCode" xml:space="preserve">
     <value>Невірний або прострочений код підтвердження.</value>
+  </data>
+  <data name="ImageService_DecodeFailed" xml:space="preserve">
+    <value>Не вдалося розпізнати або обробити файл зображення.</value>
+  </data>
+  <data name="ImageService_FileIsNullOrEmpty" xml:space="preserve">
+    <value>Файл не вибрано або він порожній.</value>
   </data>
   <data name="TestImage_DeleteSuccess" xml:space="preserve">
     <value>Видалення файлу '{0}' успішно завершена.</value>

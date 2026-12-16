@@ -213,6 +213,12 @@
   <data name="AdminProduct_VariantQuantityMinValue" xml:space="preserve">
     <value>Quantity must be at least {0}.</value>
   </data>
+  <data name="AdminProduct_VariantsExpectedJsonObjectOrArray" xml:space="preserve">
+    <value>A JSON object or JSON array is expected.</value>
+  </data>
+  <data name="AdminProduct_VariantsInvalidJson" xml:space="preserve">
+    <value>The Variants field contains invalid JSON.</value>
+  </data>
   <data name="AdminProduct_VariantSkuMaxLength" xml:space="preserve">
     <value>SKU must not exceed {0} characters.</value>
   </data>
@@ -372,6 +378,9 @@
   <data name="EmailVerification_ConfirmedSuccess" xml:space="preserve">
     <value>Email address verified successfully.</value>
   </data>
+  <data name="EmailVerification_ConfirmEmailFailed" xml:space="preserve">
+    <value>Failed to update the user's email confirmation status.</value>
+  </data>
   <data name="EmailVerification_ConfirmStatusFailed" xml:space="preserve">
     <value>Failed to update the user's email verification status.</value>
   </data>
@@ -380,6 +389,12 @@
   </data>
   <data name="EmailVerification_InvalidOrExpiredCode" xml:space="preserve">
     <value>Invalid or expired verification code.</value>
+  </data>
+  <data name="ImageService_DecodeFailed" xml:space="preserve">
+    <value>Failed to decode the image file.</value>
+  </data>
+  <data name="ImageService_FileIsNullOrEmpty" xml:space="preserve">
+    <value>The file is null or empty.</value>
   </data>
   <data name="TestImage_DeleteSuccess" xml:space="preserve">
     <value>Deletion of file '{0}' completed successfully.</value>

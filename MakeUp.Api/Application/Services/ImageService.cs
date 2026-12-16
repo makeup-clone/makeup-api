@@ -1,12 +1,14 @@
 ﻿using Application.Interfaces;
+using Application.Resources;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using SkiaSharp;
 
 namespace Application.Services;
 
-public class ImageService(IConfiguration configuration, ILogger<ImageService> logger) : IImageService
+public class ImageService(IConfiguration configuration, ILogger<ImageService> logger, IStringLocalizer<SharedResources> localizer) : IImageService
 {
     private readonly string _baseUrl = (configuration["PublicBaseUrl"] ?? "http://localhost:5234");
     private readonly string _dirImageName = (configuration["DirImageName"] ?? "images");
@@ -16,7 +18,7 @@ public class ImageService(IConfiguration configuration, ILogger<ImageService> lo
         {
             //Надалі, залежно від логіки контролера можна замінити на 
             //return BadRequest("Файл не вибрано.");
-            throw new ArgumentException("File is null or empty.", nameof(file));
+            throw new ArgumentException(localizer["ImageService_FileIsNullOrEmpty"].Value, nameof(file));
         }
 
         try
@@ -36,7 +38,7 @@ public class ImageService(IConfiguration configuration, ILogger<ImageService> lo
             using var originalBitmap = SKBitmap.Decode(stream);
 
             if (originalBitmap == null)
-                throw new InvalidOperationException("Failed to decode the image file.");
+                throw new InvalidOperationException(localizer["ImageService_DecodeFailed"].Value);
 
             SKBitmap bitmapToSave = originalBitmap;
             bool needsResize = originalBitmap.Width > maxWidth || originalBitmap.Height > maxHeight;
