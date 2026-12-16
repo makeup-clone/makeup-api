@@ -33,6 +33,24 @@ public static class DbSeeder
         await SeedAttributeValuesAsync(dbContext, logger);
         await SeedProductAttributeValuesAsync(dbContext, logger);
         await SeedProductVariantsAsync(dbContext, logger);
+        await SeedProductImagesAsync(dbContext, logger, serviceProvider.GetRequiredService<IImageService>());
+    }
+    public static async Task<T?> GetDeserializeJsonData<T>(string fileName, ILogger logger) where T : class
+    {
+        var domainAssembly = typeof(DbSeeder).Assembly;
+        var jsonPath = $"Infrastructure.Seed.Data.{fileName}";
+        using var stream = domainAssembly.GetManifestResourceStream(jsonPath);
+        if (stream == null)
+        {
+            logger.LogError("Не вдалося знайти вбудований ресурс {JsonPath}. Перевірте назву шляху та Build Action файлу.", jsonPath);
+            return null;
+        }
+        using var reader = new StreamReader(stream);
+        var json = await reader.ReadToEndAsync();
+
+        var data = JsonSerializer.Deserialize<T>(json);
+
+        return data;
     }
 
     public static async Task SeedRolesAsync(RoleManager<RoleEntity> roleManager, ILogger logger)
@@ -58,25 +76,6 @@ public static class DbSeeder
             }
         }
     }
-
-    public static async Task<T?> GetDeserializeJsonData<T>(string fileName, ILogger logger) where T : class
-    {
-        var domainAssembly = typeof(DbSeeder).Assembly;
-        var jsonPath = $"Infrastructure.Seed.Data.{fileName}";
-        using var stream = domainAssembly.GetManifestResourceStream(jsonPath);
-        if (stream == null)
-        {
-            logger.LogError("Не вдалося знайти вбудований ресурс {JsonPath}. Перевірте назву шляху та Build Action файлу.", jsonPath);
-            return null;
-        }
-        using var reader = new StreamReader(stream);
-        var json = await reader.ReadToEndAsync();
-
-        var data = JsonSerializer.Deserialize<T>(json);
-
-        return data;
-    }
-
 
     public static async Task SeedUsersAsync(UserManager<UserEntity> userManager, ILogger logger, IImageService imageService)
     {
@@ -249,7 +248,10 @@ public static class DbSeeder
                 AverageRating = model.AverageRating,
                 ReviewsCount = model.ReviewsCount,
                 BrandId = model.BrandId,
-                CategoryId = model.CategoryId
+                CategoryId = model.CategoryId,
+                ShortDescription = model.ShortDescription,
+                Description = model.Description,
+                DirectionsForUse = model.DirectionsForUse,
             });
 
             existingNames.Add(model.Name);
@@ -469,5 +471,61 @@ public static class DbSeeder
             await dbContext.ProductVariants.AddRangeAsync(newProductVariants);
             await dbContext.SaveChangesAsync();
         }
+    }
+
+    public static async Task SeedProductImagesAsync(AppDbContext dbContext, ILogger logger, IImageService imageService)
+    {
+        var productImages = await GetDeserializeJsonData<List<ProductImageModel>>("ProductImages.json", logger);
+
+        if (productImages == null || productImages.Count == 0)
+        {
+            logger.LogError("Не вдалося отримати список зображень продуктів. Список дорівнює null або являється пустим");
+            return;
+        }
+
+        var existingKeys = new HashSet<string>(
+            await dbContext.ProductImages
+                .IgnoreQueryFilters()
+                .Select(img => NormalizeImageKey(img.ProductId, img.ImageUrl, imageService))
+                .ToListAsync()
+        );
+
+        var newProductImages = new List<ProductImageEntity>();
+
+        foreach (var model in productImages)
+        {
+            if (string.IsNullOrWhiteSpace(model.ImageUrl))
+                continue;
+
+            string uniqueKey = NormalizeImageKey(model.ProductId, model.ImageUrl, imageService);
+            if (existingKeys.Contains(uniqueKey))
+                continue;
+
+            newProductImages.Add(new ProductImageEntity
+            {
+                ProductId = model.ProductId,
+                ImageUrl = imageService.BuildImageUrl(model.ImageUrl),
+                Priority = model.Priority
+            });
+
+            existingKeys.Add(uniqueKey);
+        }
+
+        if (newProductImages.Count > 0)
+        {
+            await dbContext.ProductImages.AddRangeAsync(newProductImages);
+            await dbContext.SaveChangesAsync();
+        }
+    }
+
+    static string NormalizeImageKey(long productId, string imageUrl, IImageService imageService)
+    {
+        var trimmed = imageUrl.Trim();
+        // Якщо в JSON передано лише назву/шлях без базового URL — будуємо так само, як при збереженні
+        var fullUrl = trimmed.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+            ? trimmed
+            : imageService.BuildImageUrl(trimmed);
+
+        return $"{productId}_{fullUrl.TrimEnd('/').ToLowerInvariant()}";
     }
 }
