@@ -117,35 +117,140 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AdminCategory_NameMaxLength" xml:space="preserve">
+    <value>Name must not exceed {0} characters.</value>
+  </data>
+  <data name="AdminCategory_NameRequired" xml:space="preserve">
+    <value>Name is required.</value>
+  </data>
   <data name="AdminCategory_NotFound" xml:space="preserve">
     <value>Category not found.</value>
+  </data>
+  <data name="AdminCategory_ParentIdMinValue" xml:space="preserve">
+    <value>Parent category ID must be greater than {0}.</value>
+  </data>
+  <data name="AdminCategory_PriorityMinValue" xml:space="preserve">
+    <value>Priority must be at least {0}.</value>
+  </data>
+  <data name="AdminCategory_SlugInvalidFormat" xml:space="preserve">
+    <value>Slug can only contain lowercase Latin letters, digits, and hyphens.</value>
+  </data>
+  <data name="AdminCategory_SlugMaxLength" xml:space="preserve">
+    <value>Slug must not exceed {0} characters.</value>
+  </data>
+  <data name="AdminCategory_SlugRequired" xml:space="preserve">
+    <value>Slug is required</value>
   </data>
   <data name="AdminProduct_BrandNotFound" xml:space="preserve">
     <value>Brand not found.</value>
   </data>
+  <data name="AdminProduct_BrandRequired" xml:space="preserve">
+    <value>Please select a brand.</value>
+  </data>
   <data name="AdminProduct_CategoryNotFound" xml:space="preserve">
     <value>Category not found.</value>
+  </data>
+  <data name="AdminProduct_CategoryRequired" xml:space="preserve">
+    <value>Please select a category.</value>
+  </data>
+  <data name="AdminProduct_DescriptionMaxLength" xml:space="preserve">
+    <value>Description must not exceed {0} characters.</value>
+  </data>
+  <data name="AdminProduct_DirectionsForUseMaxLength" xml:space="preserve">
+    <value>Directions for use must not exceed {0} characters.</value>
+  </data>
+  <data name="AdminProduct_DuplicateImageIds" xml:space="preserve">
+    <value>Image IDs must not be duplicated.</value>
+  </data>
+  <data name="AdminProduct_DuplicateVariantSku" xml:space="preserve">
+    <value>Variant SKUs must not be duplicated.</value>
+  </data>
+  <data name="AdminProduct_ImageMaxSizeMb" xml:space="preserve">
+    <value>Image size must be up to {0} MB.</value>
   </data>
   <data name="AdminProduct_ImageNotBelongsToProduct" xml:space="preserve">
     <value>The image does not belong to this product.</value>
   </data>
+  <data name="AdminProduct_InvalidImageType" xml:space="preserve">
+    <value>The file must be an image.</value>
+  </data>
+  <data name="AdminProduct_MaxImagesExceeded" xml:space="preserve">
+    <value>No more than {0} images per product.</value>
+  </data>
+  <data name="AdminProduct_NameMaxLength" xml:space="preserve">
+    <value>Name must not exceed {0} characters.</value>
+  </data>
+  <data name="AdminProduct_NameRequired" xml:space="preserve">
+    <value>Name is required.</value>
+  </data>
   <data name="AdminProduct_NotFound" xml:space="preserve">
     <value>Product not found.</value>
+  </data>
+  <data name="AdminProduct_ShortDescriptionMaxLength" xml:space="preserve">
+    <value>Short description must not exceed {0} characters.</value>
   </data>
   <data name="AdminProduct_SlugAlreadyExists" xml:space="preserve">
     <value>A product with slug '{0}' already exists.</value>
   </data>
+  <data name="AdminProduct_SlugInvalidFormat" xml:space="preserve">
+    <value>Slug can only contain lowercase Latin letters, digits, and hyphens.</value>
+  </data>
+  <data name="AdminProduct_SlugMaxLength" xml:space="preserve">
+    <value>Slug must not exceed {0} characters.</value>
+  </data>
+  <data name="AdminProduct_SlugRequired" xml:space="preserve">
+    <value>Slug is required.</value>
+  </data>
   <data name="AdminProduct_VariantNotBelongsToProduct" xml:space="preserve">
     <value>The variant does not belong to this product.</value>
   </data>
+  <data name="AdminProduct_VariantOldPriceMustBeGreater" xml:space="preserve">
+    <value>Old price must be greater than the current price.</value>
+  </data>
+  <data name="AdminProduct_VariantPriceMinValue" xml:space="preserve">
+    <value>Price must be greater than {0}.</value>
+  </data>
+  <data name="AdminProduct_VariantQuantityMinValue" xml:space="preserve">
+    <value>Quantity must be at least {0}.</value>
+  </data>
+  <data name="AdminProduct_VariantsExpectedJsonObjectOrArray" xml:space="preserve">
+    <value>A JSON object or JSON array is expected.</value>
+  </data>
+  <data name="AdminProduct_VariantsInvalidJson" xml:space="preserve">
+    <value>The Variants field contains invalid JSON.</value>
+  </data>
+  <data name="AdminProduct_VariantSkuMaxLength" xml:space="preserve">
+    <value>SKU must not exceed {0} characters.</value>
+  </data>
+  <data name="AdminProduct_VariantSkuRequired" xml:space="preserve">
+    <value>SKU is required.</value>
+  </data>
+  <data name="AdminProduct_VariantsRequired" xml:space="preserve">
+    <value>Add at least one product variant.</value>
+  </data>
+  <data name="AdminProduct_VariantVolumeMaxLength" xml:space="preserve">
+    <value>Volume must not exceed {0} characters.</value>
+  </data>
   <data name="Auth_EmailAlreadyExists" xml:space="preserve">
     <value>A user with this email already exists.</value>
+  </data>
+  <data name="Auth_EmailMaxLength" xml:space="preserve">
+    <value>Email не повинен перевищувати {0} символів.</value>
+  </data>
+  <data name="Auth_EmailRequired" xml:space="preserve">
+    <value>Email is required.</value>
+  </data>
+  <data name="Auth_FirstNameMaxLength" xml:space="preserve">
+    <value>First name must not exceed {0} characters.</value>
   </data>
   <data name="Auth_GoogleEmailNotVerified" xml:space="preserve">
     <value>Email is not verified in the Google account.</value>
   </data>
   <data name="Auth_GoogleLinkFailed" xml:space="preserve">
     <value>Failed to link Google account to the user: {0}</value>
+  </data>
+  <data name="Auth_GoogleLoginFailed" xml:space="preserve">
+    <value>Failed to sign in with Google. Please try again.</value>
   </data>
   <data name="Auth_GoogleLoginSuccess" xml:space="preserve">
     <value>Signed in with Google successfully</value>
@@ -156,6 +261,9 @@
   <data name="Auth_InvalidCredentials" xml:space="preserve">
     <value>Invalid email or password.</value>
   </data>
+  <data name="Auth_InvalidEmail" xml:space="preserve">
+    <value>Please enter a valid email address.</value>
+  </data>
   <data name="Auth_InvalidOrExpiredCode" xml:space="preserve">
     <value>Invalid or expired verification code.</value>
   </data>
@@ -164,6 +272,9 @@
   </data>
   <data name="Auth_InvalidRefreshToken" xml:space="preserve">
     <value>Invalid refresh token.</value>
+  </data>
+  <data name="Auth_LastNameMaxLength" xml:space="preserve">
+    <value>Last name must not exceed {0} characters.</value>
   </data>
   <data name="Auth_LoginSuccess" xml:space="preserve">
     <value>Login successful</value>
@@ -174,6 +285,18 @@
   <data name="Auth_PasswordChangeFailed" xml:space="preserve">
     <value>An error occurred while changing the password: {0}</value>
   </data>
+  <data name="Auth_PasswordDigitRequired" xml:space="preserve">
+    <value>Password must contain at least one digit.</value>
+  </data>
+  <data name="Auth_PasswordMaxLength" xml:space="preserve">
+    <value>Password is too long.</value>
+  </data>
+  <data name="Auth_PasswordMinLength" xml:space="preserve">
+    <value>Password must be at least {0} characters long.</value>
+  </data>
+  <data name="Auth_PasswordRequired" xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
   <data name="Auth_PasswordResetCodeSent" xml:space="preserve">
     <value>If the specified email is registered, a password reset code has been sent.</value>
   </data>
@@ -182,6 +305,9 @@
   </data>
   <data name="Auth_PasswordResetSuccess" xml:space="preserve">
     <value>Password updated successfully.</value>
+  </data>
+  <data name="Auth_PasswordUppercaseRequired" xml:space="preserve">
+    <value>Password must contain at least one uppercase Latin letter.</value>
   </data>
   <data name="Auth_RefreshTokenExpired" xml:space="preserve">
     <value>Refresh token has expired.</value>
@@ -252,6 +378,9 @@
   <data name="EmailVerification_ConfirmedSuccess" xml:space="preserve">
     <value>Email address verified successfully.</value>
   </data>
+  <data name="EmailVerification_ConfirmEmailFailed" xml:space="preserve">
+    <value>Failed to update the user's email confirmation status.</value>
+  </data>
   <data name="EmailVerification_ConfirmStatusFailed" xml:space="preserve">
     <value>Failed to update the user's email verification status.</value>
   </data>
@@ -260,6 +389,12 @@
   </data>
   <data name="EmailVerification_InvalidOrExpiredCode" xml:space="preserve">
     <value>Invalid or expired verification code.</value>
+  </data>
+  <data name="ImageService_DecodeFailed" xml:space="preserve">
+    <value>Failed to decode the image file.</value>
+  </data>
+  <data name="ImageService_FileIsNullOrEmpty" xml:space="preserve">
+    <value>The file is null or empty.</value>
   </data>
   <data name="TestImage_DeleteSuccess" xml:space="preserve">
     <value>Deletion of file '{0}' completed successfully.</value>

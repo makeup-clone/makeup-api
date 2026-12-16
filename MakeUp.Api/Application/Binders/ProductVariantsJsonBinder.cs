@@ -1,11 +1,13 @@
-﻿using Application.Models.Products.Admin;
+﻿using System.Text.Json;
+using Application.Models.Products.Admin;
+using Application.Resources;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using System.Text.Json;
+using Microsoft.Extensions.Localization;
 
 namespace Application.Binders;
 
-public class ProductVariantsJsonBinder : IModelBinder
+public class ProductVariantsJsonBinder(IStringLocalizer<SharedResources> localizer) : IModelBinder
 {
 
     public async Task BindModelAsync(ModelBindingContext context)
@@ -65,7 +67,7 @@ public class ProductVariantsJsonBinder : IModelBinder
                 else
                 {
                     throw new JsonException(
-                        "Очікується JSON-об'єкт або JSON-масив.");
+                        localizer["AdminProduct_VariantsExpectedJsonObjectOrArray"].Value);
                 }
             }
 
@@ -75,7 +77,7 @@ public class ProductVariantsJsonBinder : IModelBinder
         {
             context.ModelState.AddModelError(
                 context.ModelName,
-                "Поле Variants містить некоректний JSON.");
+                localizer["AdminProduct_VariantsInvalidJson"].Value);
         }
 
 

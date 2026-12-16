@@ -71,7 +71,7 @@ public class EmailVerificationService(
         var confirmResult = await userManager.ConfirmEmailAsync(user, token);
 
         if (!confirmResult.Succeeded)
-            throw new InvalidOperationException("Не вдалося оновити статус підтвердження пошти користувача.");
+            throw new InvalidOperationException(localizer["EmailVerification_ConfirmEmailFailed"].Value);
 
         return true;
     }
