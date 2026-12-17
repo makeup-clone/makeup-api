@@ -96,7 +96,7 @@ public class CategoryService(IAppDbContext context,
             .AnyAsync(c => c.UrlSlug == slug && c.Id != exceptId, cancellationToken);
 
         if (taken)
-            throw new InvalidOperationException(localizer["Category_SlugAlreadyExists"].Value);
+            throw new InvalidOperationException(localizer["Category_SlugAlreadyExists", slug].Value);
     }
 
     private async Task EnsureParentExistsAsync(long? parentId, CancellationToken cancellationToken)
