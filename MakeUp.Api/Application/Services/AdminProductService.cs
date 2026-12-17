@@ -187,7 +187,7 @@ public class AdminProductService(
     private async Task EnsureReferencesAsync(ProductUpsertModel model, long? exceptId, CancellationToken cancellationToken)
     {
         if (await context.Products.AnyAsync(p => p.UrlSlug == model.UrlSlug && p.Id != exceptId, cancellationToken))
-            throw new InvalidOperationException(localizer["AdminProduct_SlugAlreadyExists"].Value);
+            throw new InvalidOperationException(localizer["AdminProduct_SlugAlreadyExists", model.UrlSlug].Value);
 
         if (!await context.Brands.AnyAsync(b => b.Id == model.BrandId, cancellationToken))
             throw new InvalidOperationException(localizer["AdminProduct_BrandNotFound"].Value);

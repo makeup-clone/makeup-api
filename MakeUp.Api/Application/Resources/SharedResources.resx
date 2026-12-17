@@ -324,6 +324,12 @@
   <data name="Auth_RoleAssignFailed" xml:space="preserve">
     <value>Сталася помилка при додаванні ролі: {0}</value>
   </data>
+  <data name="Auth_TokenRefreshed" xml:space="preserve">
+    <value>Токен оновлено</value>
+  </data>
+  <data name="Auth_UserAuthorized" xml:space="preserve">
+    <value>Користувача авторизовано</value>
+  </data>
   <data name="Auth_UserCreateFailed" xml:space="preserve">
     <value>Сталася помилка при створенні нового користувача: {0}</value>
   </data>
