@@ -17,7 +17,7 @@ namespace Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -540,7 +540,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("UserId", "ExpirationDate");
 
-                    b.ToTable("tbl_RefreshToken");
+                    b.ToTable("tblRefreshToken");
                 });
 
             modelBuilder.Entity("Domain.Entities.ReviewEntity", b =>
@@ -633,7 +633,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("UserId", "Purpose");
 
-                    b.ToTable("tbl_VerificationCodes");
+                    b.ToTable("tblVerificationCodes");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>

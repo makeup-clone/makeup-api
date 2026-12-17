@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Entities;
 
-[Table("tbl_VerificationCodes")]
+[Table("tblVerificationCodes")]
 [Index(nameof(UserId), nameof(Purpose))]
 public class VerificationCode : BaseEntity<long>
 {
