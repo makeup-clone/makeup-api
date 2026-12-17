@@ -5,6 +5,7 @@ using Domain.Entities.Product;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Infrastructure;
 
@@ -64,13 +65,15 @@ public class AppDbContext : IdentityDbContext<
         modelBuilder.Entity<CartEntity>(c =>
         {
             c.HasIndex(c => new { c.UserId, c.ProductId })
-                .IsUnique();
+                .IsUnique()
+                .HasFilter(ActiveRowsFilter);
         });
 
         modelBuilder.Entity<FavoriteEntity>(f =>
         {
             f.HasIndex(f => new { f.UserId, f.ProductId })
-                .IsUnique();
+                .IsUnique()
+                .HasFilter(ActiveRowsFilter);
         });
 
         modelBuilder.Entity<ReviewEntity>(r =>
@@ -91,7 +94,8 @@ public class AppDbContext : IdentityDbContext<
         modelBuilder.Entity<ProductVariantEntity>(v =>
         {
             v.HasIndex(v => new { v.ProductId, v.Sku })
-                .IsUnique();
+                .IsUnique()
+                .HasFilter(ActiveRowsFilter);
         });
 
         modelBuilder.Entity<ProductImageEntity>(i =>
@@ -104,6 +108,9 @@ public class AppDbContext : IdentityDbContext<
         modelBuilder.Entity<ProductAttributeValueEntity>(av =>
         {
             av.HasKey(pav => new { pav.ProductId, pav.AttributeValueId });
+
+            // Зв'язок без IsDeleted: прихований, якщо видалено товар або значення атрибута
+            av.HasQueryFilter(pav => !pav.Product.IsDeleted && !pav.AttributeValue.IsDeleted);
 
             av.HasOne(av => av.Product)
                 .WithMany(p => p.AttributeValues)
@@ -172,5 +179,51 @@ public class AppDbContext : IdentityDbContext<
                 .HasForeignKey(rt => rt.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
+
+        ApplySoftDeleteFilters(modelBuilder);
+    }
+
+    // Унікальні індекси діють лише серед не видалених записів
+    private const string ActiveRowsFilter = "\"IsDeleted\" = false";
+
+    // Soft delete: усі сутності з IsDeleted (IEntity<long>) за замовчуванням фільтруються.
+    // Щоб побачити видалені записи, використовуйте IgnoreQueryFilters().
+    private static void ApplySoftDeleteFilters(ModelBuilder modelBuilder)
+    {
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            if (!typeof(IEntity<long>).IsAssignableFrom(entityType.ClrType))
+                continue;
+
+            var parameter = Expression.Parameter(entityType.ClrType, "e");
+            var body = Expression.Not(Expression.Property(parameter, nameof(IEntity<long>.IsDeleted)));
+            modelBuilder.Entity(entityType.ClrType).HasQueryFilter(Expression.Lambda(body, parameter));
+        }
+    }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        MarkDeletedAsSoftDeleted();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        MarkDeletedAsSoftDeleted();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    // Remove() не видаляє рядок, а оновлює лише IsDeleted = true (інші колонки не змінюються).
+    // Каскад EF спрацьовує для завантажених (tracked) залежних сутностей — вони теж позначаються видаленими.
+    private void MarkDeletedAsSoftDeleted()
+    {
+        ChangeTracker.DetectChanges();
+
+        foreach (var entry in ChangeTracker.Entries<IEntity<long>>().Where(e => e.State == EntityState.Deleted).ToList())
+        {
+            entry.State = EntityState.Unchanged;
+            entry.Entity.IsDeleted = true;
+            entry.Property(e => e.IsDeleted).IsModified = true;
+        }
     }
 }

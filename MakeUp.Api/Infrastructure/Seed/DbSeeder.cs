@@ -33,6 +33,24 @@ public static class DbSeeder
         await SeedAttributeValuesAsync(dbContext, logger);
         await SeedProductAttributeValuesAsync(dbContext, logger);
         await SeedProductVariantsAsync(dbContext, logger);
+        await SeedProductImagesAsync(dbContext, logger, serviceProvider.GetRequiredService<IImageService>());
+    }
+    public static async Task<T?> GetDeserializeJsonData<T>(string fileName, ILogger logger) where T : class
+    {
+        var domainAssembly = typeof(DbSeeder).Assembly;
+        var jsonPath = $"Infrastructure.Seed.Data.{fileName}";
+        using var stream = domainAssembly.GetManifestResourceStream(jsonPath);
+        if (stream == null)
+        {
+            logger.LogError("Не вдалося знайти вбудований ресурс {JsonPath}. Перевірте назву шляху та Build Action файлу.", jsonPath);
+            return null;
+        }
+        using var reader = new StreamReader(stream);
+        var json = await reader.ReadToEndAsync();
+
+        var data = JsonSerializer.Deserialize<T>(json);
+
+        return data;
     }
 
     public static async Task SeedRolesAsync(RoleManager<RoleEntity> roleManager, ILogger logger)
@@ -58,25 +76,6 @@ public static class DbSeeder
             }
         }
     }
-
-    public static async Task<T?> GetDeserializeJsonData<T>(string fileName, ILogger logger) where T : class
-    {
-        var domainAssembly = typeof(DbSeeder).Assembly;
-        var jsonPath = $"Infrastructure.Seed.Data.{fileName}";
-        using var stream = domainAssembly.GetManifestResourceStream(jsonPath);
-        if (stream == null)
-        {
-            logger.LogError("Не вдалося знайти вбудований ресурс {JsonPath}. Перевірте назву шляху та Build Action файлу.", jsonPath);
-            return null;
-        }
-        using var reader = new StreamReader(stream);
-        var json = await reader.ReadToEndAsync();
-
-        var data = JsonSerializer.Deserialize<T>(json);
-
-        return data;
-    }
-
 
     public static async Task SeedUsersAsync(UserManager<UserEntity> userManager, ILogger logger, IImageService imageService)
     {
@@ -141,7 +140,7 @@ public static class DbSeeder
         // Отримуємо всі існуючі UrlSlug з бази в HashSet 
         //Використовуємо HashSet для швидкого пошуку за O(1)
         var existingSlugs = new HashSet<string>(
-            await dbContext.Categories.Select(c => c.UrlSlug).ToListAsync(),
+            await dbContext.Categories.IgnoreQueryFilters().Select(c => c.UrlSlug).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
 
@@ -197,7 +196,7 @@ public static class DbSeeder
         }
 
         var existingNames = new HashSet<string>(
-            await dbContext.Brands.Select(b => b.Name).ToListAsync(),
+            await dbContext.Brands.IgnoreQueryFilters().Select(b => b.Name).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newBrands = new List<BrandEntity>();
@@ -232,7 +231,7 @@ public static class DbSeeder
         }
 
         var existingNames = new HashSet<string>(
-            await dbContext.Products.Select(b => b.Name).ToListAsync(),
+            await dbContext.Products.IgnoreQueryFilters().Select(b => b.Name).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newProducts = new List<ProductEntity>();
@@ -249,7 +248,10 @@ public static class DbSeeder
                 AverageRating = model.AverageRating,
                 ReviewsCount = model.ReviewsCount,
                 BrandId = model.BrandId,
-                CategoryId = model.CategoryId
+                CategoryId = model.CategoryId,
+                ShortDescription = model.ShortDescription,
+                Description = model.Description,
+                DirectionsForUse = model.DirectionsForUse,
             });
 
             existingNames.Add(model.Name);
@@ -272,7 +274,7 @@ public static class DbSeeder
         }
 
         var existingReviewKeys = new HashSet<string>(
-            await dbContext.Reviews
+            await dbContext.Reviews.IgnoreQueryFilters()
                 .Select(r => $"{r.UserId}_{r.ProductId}")
                 .ToListAsync()
         );
@@ -332,7 +334,7 @@ public static class DbSeeder
         }
 
         var existingNames = new HashSet<string>(
-            await dbContext.ProductAttributes.Select(p => p.Name).ToListAsync(),
+            await dbContext.ProductAttributes.IgnoreQueryFilters().Select(p => p.Name).ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newProductAttributes = new List<ProductAttributeEntity>();
@@ -368,7 +370,7 @@ public static class DbSeeder
         }
 
         var existingKeys = new HashSet<string>(
-            await dbContext.AttributeValues.Select(v => $"{v.ProductAttributeId}_{v.Value}").ToListAsync(),
+            await dbContext.AttributeValues.IgnoreQueryFilters().Select(v => $"{v.ProductAttributeId}_{v.Value}").ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newAttributeValues = new List<AttributeValueEntity>();
@@ -405,7 +407,7 @@ public static class DbSeeder
         }
 
         var existingKeys = new HashSet<string>(
-            await dbContext.ProductAttributeValues.Select(v => $"{v.ProductId}_{v.AttributeValueId}").ToListAsync()
+            await dbContext.ProductAttributeValues.IgnoreQueryFilters().Select(v => $"{v.ProductId}_{v.AttributeValueId}").ToListAsync()
         );
         var newProductAttributeValues = new List<ProductAttributeValueEntity>();
 
@@ -441,7 +443,7 @@ public static class DbSeeder
         }
 
         var existingKeys = new HashSet<string>(
-            await dbContext.ProductVariants.Select(v => $"{v.ProductId}_{v.Sku}").ToListAsync(),
+            await dbContext.ProductVariants.IgnoreQueryFilters().Select(v => $"{v.ProductId}_{v.Sku}").ToListAsync(),
             StringComparer.OrdinalIgnoreCase
         );
         var newProductVariants = new List<ProductVariantEntity>();
@@ -469,5 +471,61 @@ public static class DbSeeder
             await dbContext.ProductVariants.AddRangeAsync(newProductVariants);
             await dbContext.SaveChangesAsync();
         }
+    }
+
+    public static async Task SeedProductImagesAsync(AppDbContext dbContext, ILogger logger, IImageService imageService)
+    {
+        var productImages = await GetDeserializeJsonData<List<ProductImageModel>>("ProductImages.json", logger);
+
+        if (productImages == null || productImages.Count == 0)
+        {
+            logger.LogError("Не вдалося отримати список зображень продуктів. Список дорівнює null або являється пустим");
+            return;
+        }
+
+        var existingKeys = new HashSet<string>(
+            await dbContext.ProductImages
+                .IgnoreQueryFilters()
+                .Select(img => NormalizeImageKey(img.ProductId, img.ImageUrl, imageService))
+                .ToListAsync()
+        );
+
+        var newProductImages = new List<ProductImageEntity>();
+
+        foreach (var model in productImages)
+        {
+            if (string.IsNullOrWhiteSpace(model.ImageUrl))
+                continue;
+
+            string uniqueKey = NormalizeImageKey(model.ProductId, model.ImageUrl, imageService);
+            if (existingKeys.Contains(uniqueKey))
+                continue;
+
+            newProductImages.Add(new ProductImageEntity
+            {
+                ProductId = model.ProductId,
+                ImageUrl = imageService.BuildImageUrl(model.ImageUrl),
+                Priority = model.Priority
+            });
+
+            existingKeys.Add(uniqueKey);
+        }
+
+        if (newProductImages.Count > 0)
+        {
+            await dbContext.ProductImages.AddRangeAsync(newProductImages);
+            await dbContext.SaveChangesAsync();
+        }
+    }
+
+    static string NormalizeImageKey(long productId, string imageUrl, IImageService imageService)
+    {
+        var trimmed = imageUrl.Trim();
+        // Якщо в JSON передано лише назву/шлях без базового URL — будуємо так само, як при збереженні
+        var fullUrl = trimmed.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+            ? trimmed
+            : imageService.BuildImageUrl(trimmed);
+
+        return $"{productId}_{fullUrl.TrimEnd('/').ToLowerInvariant()}";
     }
 }

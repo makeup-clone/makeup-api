@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Entities;
 
-[Table("tbl_RefreshToken")]
+[Table("tblRefreshToken")]
 public class RefreshToken : BaseEntity<long>
 {
     public long UserId { get; set; }

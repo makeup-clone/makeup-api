@@ -12,6 +12,8 @@ public interface IAppDbContext
     DbSet<ProductImageEntity> ProductImages { get; }
     DbSet<ProductVariantEntity> ProductVariants { get; }
     DbSet<ProductAttributeValueEntity> ProductAttributeValues { get; }
+    DbSet<CartEntity> Carts { get; }
+    DbSet<FavoriteEntity> Favorites { get; }
     DbSet<RefreshToken> RefreshTokens { get; }
     DbSet<VerificationCode> VerificationCodes { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
