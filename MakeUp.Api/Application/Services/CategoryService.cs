@@ -37,6 +37,16 @@ public class CategoryService(IAppDbContext context,
         return entity is null ? null : ToModel(entity);
     }
 
+    public async Task<List<CategoryModel>> GetCategoryChildrenByIdAsync(long id, CancellationToken cancellationToken = default)
+    {
+        var children = await context.Categories
+            .AsNoTracking()
+            .Where(c => c.ParentId == id)
+            .ToListAsync(cancellationToken);
+
+        return children.Select(ToModel).ToList();
+    }
+
     public async Task<CategoryModel> CreateCategoryAsync(CategoryCreateModel model, CancellationToken cancellationToken = default)
     {
         await EnsureSlugIsFreeAsync(model.UrlSlug, null, cancellationToken);

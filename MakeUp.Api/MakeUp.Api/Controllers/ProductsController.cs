@@ -9,16 +9,9 @@ namespace MakeUp.Api.Controllers;
 public class ProductsController(IProductService productService) : Controller
 {
     [HttpGet]
-    public async Task<ActionResult<List<ProductItemDto>>> GetAll()
+    public async Task<ActionResult<List<ProductItemDto>>> GetAll([FromQuery] ProductFilterModel filter)
     {
-        var products = await productService.GetProductsAsync();
-        return Ok(products);
-    }
-
-    [HttpGet("get-by-categoryId")]
-    public async Task<ActionResult<List<ProductItemDto>>> GetByCategory(int categoryId)
-    {
-        var products = await productService.GetProductsByCategoryAsync(categoryId);
+        var products = await productService.GetProductsAsync(filter);
         return Ok(products);
     }
 }
