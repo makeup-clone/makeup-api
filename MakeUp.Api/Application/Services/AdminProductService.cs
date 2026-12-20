@@ -33,7 +33,17 @@ public class AdminProductService(
         }
 
         if (filter.CategoryId is not null)
-            query = query.Where(p => p.CategoryId == filter.CategoryId);
+        {
+            var allCategories = await context.Categories
+                .AsNoTracking()
+                .Select(c => new { c.Id, c.ParentId })
+                .ToListAsync(cancellationToken);
+
+            var categoryPairs = allCategories.Select(c => (c.Id, c.ParentId));
+            var targetIds = CollectDescendantIds(categoryPairs, filter.CategoryId.Value);
+            query = query.Where(p => targetIds.Contains(p.CategoryId));
+        }
+
 
         if (filter.BrandId is not null)
             query = query.Where(p => p.BrandId == filter.BrandId);
@@ -245,5 +255,34 @@ public class AdminProductService(
         var localPrefix = imageService.BuildImageUrl(string.Empty);
         foreach (var url in urls.Where(u => u.StartsWith(localPrefix, StringComparison.OrdinalIgnoreCase)))
             imageService.DeleteImage(url);
+    }
+
+    private static HashSet<long> CollectDescendantIds(
+    IEnumerable<(long Id, long? ParentId)> categories,
+    long rootId)
+    {
+        var childrenByParent = categories
+            .Where(c => c.ParentId.HasValue)
+            .GroupBy(c => c.ParentId!.Value)
+            .ToDictionary(g => g.Key, g => g.Select(c => c.Id).ToList());
+
+        var result = new HashSet<long> { rootId };
+        var queue = new Queue<long>();
+        queue.Enqueue(rootId);
+
+        while (queue.Count > 0)
+        {
+            var currentId = queue.Dequeue();
+            if (!childrenByParent.TryGetValue(currentId, out var children))
+                continue;
+
+            foreach (var childId in children)
+            {
+                if (result.Add(childId))
+                    queue.Enqueue(childId);
+            }
+        }
+
+        return result;
     }
 }
