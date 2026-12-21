@@ -327,6 +327,38 @@ namespace Infrastructure.Migrations
                     b.ToTable("tblAttributeValues");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Product.CategoryProductAttributeEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("CategoryId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("ProductAttributeId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("ProductAttributeId");
+
+                    b.ToTable("tblCategoryProductAttributes");
+                });
+
             modelBuilder.Entity("Domain.Entities.Product.ProductAttributeEntity", b =>
                 {
                     b.Property<long>("Id")
@@ -362,6 +394,18 @@ namespace Infrastructure.Migrations
 
                     b.Property<long>("AttributeValueId")
                         .HasColumnType("bigint");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer");
 
                     b.HasKey("ProductId", "AttributeValueId");
 
@@ -791,6 +835,25 @@ namespace Infrastructure.Migrations
                     b.Navigation("ProductAttribute");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Product.CategoryProductAttributeEntity", b =>
+                {
+                    b.HasOne("Domain.Entities.CategoryEntity", "Category")
+                        .WithMany("CategoryProductAttributes")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Product.ProductAttributeEntity", "ProductAttribute")
+                        .WithMany("CategoryProductAttributes")
+                        .HasForeignKey("ProductAttributeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("ProductAttribute");
+                });
+
             modelBuilder.Entity("Domain.Entities.Product.ProductAttributeValueEntity", b =>
                 {
                     b.HasOne("Domain.Entities.Product.AttributeValueEntity", "AttributeValue")
@@ -919,6 +982,8 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.CategoryEntity", b =>
                 {
+                    b.Navigation("CategoryProductAttributes");
+
                     b.Navigation("Children");
 
                     b.Navigation("Products");
@@ -951,6 +1016,8 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.Product.ProductAttributeEntity", b =>
                 {
+                    b.Navigation("CategoryProductAttributes");
+
                     b.Navigation("Values");
                 });
 

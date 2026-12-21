@@ -32,6 +32,7 @@ public static class DbSeeder
         await SeedProductAttributesAsync(dbContext, logger);
         await SeedAttributeValuesAsync(dbContext, logger);
         await SeedProductAttributeValuesAsync(dbContext, logger);
+        await SeedCategoryProductAttributesAsync(dbContext, logger);
         await SeedProductVariantsAsync(dbContext, logger);
         await SeedProductImagesAsync(dbContext, logger, serviceProvider.GetRequiredService<IImageService>());
     }
@@ -428,6 +429,42 @@ public static class DbSeeder
         if (newProductAttributeValues.Count > 0)
         {
             await dbContext.ProductAttributeValues.AddRangeAsync(newProductAttributeValues);
+            await dbContext.SaveChangesAsync();
+        }
+    }
+
+    public static async Task SeedCategoryProductAttributesAsync(AppDbContext dbContext, ILogger logger)
+    {
+        var categoryProductAttribute = await GetDeserializeJsonData<List<CategoryProductAttributeEntity>>("CategoryProductAttributes.json", logger);
+
+        if (categoryProductAttribute == null || categoryProductAttribute.Count == 0)
+        {
+            logger.LogError("Не вдалося отримати список прив'язаних значень атрибутів. Список дорівнює null або являється пустим");
+            return;
+        }
+
+        var existingKeys = new HashSet<string>(
+            await dbContext.CategoryProductAttributes.IgnoreQueryFilters().Select(v => $"{v.CategoryId}_{v.ProductAttributeId}").ToListAsync()
+        );
+        var newCategoryProductAttribute = new List<CategoryProductAttributeEntity>();
+
+        foreach (var model in categoryProductAttribute)
+        {
+            string uniqueKey = $"{model.CategoryId}_{model.ProductAttributeId}";
+            if (existingKeys.Contains(uniqueKey))
+                continue;
+
+            newCategoryProductAttribute.Add(new CategoryProductAttributeEntity
+            {
+                ProductAttributeId = model.ProductAttributeId,
+                CategoryId = model.CategoryId,
+            });
+
+            existingKeys.Add(uniqueKey);
+        }
+        if (newCategoryProductAttribute.Count > 0)
+        {
+            await dbContext.CategoryProductAttributes.AddRangeAsync(newCategoryProductAttribute);
             await dbContext.SaveChangesAsync();
         }
     }
