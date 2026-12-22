@@ -1,46 +1,299 @@
 [
   {
     "ProductAttributeId": 1,
-    "Value": "18+"
+    "Value": "Елітна"
   },
   {
-    "ProductAttributeId": 7,
-    "Value": "Очі"
+    "ProductAttributeId": 1,
+    "Value": "Нішова"
   },
   {
-    "ProductAttributeId": 11,
-    "Value": "Туш для вій"
+    "ProductAttributeId": 1,
+    "Value": "Мідл-маркет"
   },
   {
-    "ProductAttributeId": 4,
-    "Value": "Подовжуюча"
+    "ProductAttributeId": 1,
+    "Value": "Мас-маркет"
   },
+
   {
-    "ProductAttributeId": 9,
+    "ProductAttributeId": 2,
     "Value": "Для жінок"
   },
   {
-    "ProductAttributeId": 8,
-    "Value": "9.9ml"
+    "ProductAttributeId": 2,
+    "Value": "Для чоловіків"
   },
   {
-    "ProductAttributeId": 12,
-    "Value": "Бамбук, Бджолиний віск, Гліцерин, Парафін, Спирт"
+    "ProductAttributeId": 2,
+    "Value": "Унісекс"
+  },
+
+  {
+    "ProductAttributeId": 4,
+    "Value": "Квіткові"
   },
   {
-    "ProductAttributeId": 13,
-    "Value": "Telescopic"
+    "ProductAttributeId": 4,
+    "Value": "Східні (орієнтальні)"
   },
   {
-    "ProductAttributeId": 3,
-    "Value": "Мас маркет"
+    "ProductAttributeId": 4,
+    "Value": "Фруктові"
   },
   {
-    "ProductAttributeId": 6,
-    "Value": "Франція"
+    "ProductAttributeId": 4,
+    "Value": "Шипрові"
+  },
+  {
+    "ProductAttributeId": 4,
+    "Value": "Мускусні"
+  },
+  {
+    "ProductAttributeId": 4,
+    "Value": "Цитрусові"
+  },
+  {
+    "ProductAttributeId": 4,
+    "Value": "Водні"
+  },
+  {
+    "ProductAttributeId": 4,
+    "Value": "Деревні"
+  },
+  {
+    "ProductAttributeId": 4,
+    "Value": "Пряні"
+  },
+  {
+    "ProductAttributeId": 4,
+    "Value": "Гурманські"
+  },
+  {
+    "ProductAttributeId": 4,
+    "Value": "Фужерні"
+  },
+
+  {
+    "ProductAttributeId": 5,
+    "Value": "Бергамот"
   },
   {
     "ProductAttributeId": 5,
-    "Value": "Італія"
+    "Value": "Апельсиновий цвіт"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Цитруси"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Червоні ягоди"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Полуниця"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Мандарин"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Апельсин"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Груша"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Неролі"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Лайм"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Лимон"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Гіркий апельсин"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Рожевий перець"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Червона смородина"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Спеції"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Цукати"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Імбир"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Перець"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Чорна смородина"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Малина"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Грейпфрут"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Коріандр"
+  },
+  {
+    "ProductAttributeId": 5,
+    "Value": "Лаванда"
+  },
+
+  {
+    "ProductAttributeId": 6,
+    "Value": "Тубероза"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Жасмин"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Іланг-іланг"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Троянда"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Морські ноти"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Розмарин"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Зелений чай"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Півонія"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Деревні ноти"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Персик"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Кориця"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Шавлія"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Кедр"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Чорний базилік"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Ірис"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Апельсиновий цвіт"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Дурман"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Кардамон"
+  },
+  {
+    "ProductAttributeId": 6,
+    "Value": "Лаванда"
+  },
+
+  {
+    "ProductAttributeId": 7,
+    "Value": "Ваніль"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Білий мускус"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Кедр"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Мускус"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Кокос"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Амбра"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Пачулі"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Ветивер"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Мед"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Смоли"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Замша"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Праліне"
+  },
+  {
+    "ProductAttributeId": 7,
+    "Value": "Тютюн"
   }
 ]

@@ -36,6 +36,7 @@ public class AppDbContext : IdentityDbContext<
     public DbSet<ProductVariantEntity> ProductVariants { get; set; }
     public DbSet<ProductAttributeEntity> ProductAttributes { get; set; }
     public DbSet<ProductAttributeValueEntity> ProductAttributeValues { get; set; }
+    public DbSet<CategoryProductAttributeEntity> CategoryProductAttributes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -145,6 +146,16 @@ public class AppDbContext : IdentityDbContext<
             av.HasOne(av => av.ProductAttribute)
                 .WithMany(pa => pa.Values)
                 .HasForeignKey(av => av.ProductAttributeId);
+        });
+
+        modelBuilder.Entity<CategoryProductAttributeEntity>(cpa =>
+        {
+            cpa.HasOne(cpa => cpa.Category)
+                .WithMany(c => c.CategoryProductAttributes)
+                .HasForeignKey(cpa => cpa.CategoryId);
+            cpa.HasOne(cpa => cpa.ProductAttribute)
+                .WithMany(pa => pa.CategoryProductAttributes)
+                .HasForeignKey(cpa => cpa.ProductAttributeId);
         });
 
         modelBuilder.Entity<CategoryEntity>(c =>

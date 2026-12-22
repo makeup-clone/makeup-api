@@ -19,4 +19,5 @@ public class CategoryEntity : BaseEntity<long>
     public virtual CategoryEntity? Parent { get; set; } = null;
     public virtual ICollection<CategoryEntity> Children { get; set; } = [];
     public virtual ICollection<ProductEntity> Products { get; set; } = [];
+    public virtual ICollection<CategoryProductAttributeEntity> CategoryProductAttributes { get; set; } = [];
 }

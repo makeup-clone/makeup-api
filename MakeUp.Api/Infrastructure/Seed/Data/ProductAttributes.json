@@ -1,67 +1,23 @@
 [
   {
-    "Name": "Вік",
-    "Slug": "age"
-  },
-  {
-    "Name": "Прем’єра ",
-    "Slug": "premiere"
-  },
-  {
-    "Name": "Серія",
-    "Slug": "series"
-  },
-  {
-    "Name": "Група товару",
-    "Slug": "product-group"
-  },
-  {
-    "Name": "Час застосування",
-    "Slug": "application-time"
-  },
-  {
-    "Name": "Призначення",
-    "Slug": "lengthening"
+    "Name": "Класифікація",
+    "Slug": "classification"
   },
   {
     "Name": "Стать",
     "Slug": "gender"
   },
   {
-    "Name": "Об'єм",
-    "Slug": "volume"
+    "Name": "Колір",
+    "Slug": "color"
   },
   {
-    "Name": "Особливість",
-    "Slug": "feature"
-  },
-  {
-    "Name": "Ефект",
-    "Slug": "effect"
-  },
-  {
-    "Name": "Формула засобу",
-    "Slug": "formula"
-  },
-  {
-    "Name": "Форма",
-    "Slug": "form"
-  },
-  {
-    "Name": "Форма аксесуара",
-    "Slug": "accessory-form"
-  },
-  {
-    "Name": "Тип олівця",
-    "Slug": "pencil-type"
-  },
-  {
-    "Name": "Інгредієнти",
-    "Slug": "ingredients"
+    "Name": "Тип аромату",
+    "Slug": "scent-type"
   },
   {
     "Name": "Початкова нота",
-    "Slug": "initial-note"
+    "Slug": "top-note"
   },
   {
     "Name": "Нота серця",
@@ -69,34 +25,54 @@
   },
   {
     "Name": "Кінцева нота",
-    "Slug": "final-note"
+    "Slug": "base-note"
   },
   {
-    "Name": "Колекція",
-    "Slug": "collection"
+    "Name": "Група товару",
+    "Slug": "product-group"
   },
   {
-    "Name": "Класифікація",
-    "Slug": "classification"
+    "Name": "Тип шкіри",
+    "Slug": "skin-type"
   },
   {
-    "Name": "Країна ТМ",
-    "Slug": "country-tm"
-  },
-  {
-    "Name": "Зроблено в",
-    "Slug": "made-in"
-  },
-  {
-    "Name": "Доставимо з",
-    "Slug": "delivery-source"
+    "Name": "Ефект",
+    "Slug": "effect"
   },
   {
     "Name": "Призначення",
     "Slug": "purpose"
   },
   {
-    "Name": "Тип шкіри",
-    "Slug": "skin-type"
+    "Name": "Особливість",
+    "Slug": "feature"
+  },
+  {
+    "Name": "Формула засобу",
+    "Slug": "formula"
+  },
+  {
+    "Name": "Вік",
+    "Slug": "age"
+  },
+  {
+    "Name": "Тип волосся",
+    "Slug": "hair-type"
+  },
+  {
+    "Name": "Ступінь фіксації",
+    "Slug": "fixation-level"
+  },
+  {
+    "Name": "Аромат",
+    "Slug": "scent"
+  },
+  {
+    "Name": "Ступінь захисту",
+    "Slug": "protection-level"
+  },
+  {
+    "Name": "Форма",
+    "Slug": "shape"
   }
 ]

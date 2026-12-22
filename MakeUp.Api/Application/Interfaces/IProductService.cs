@@ -1,9 +1,8 @@
 ﻿using Application.Models.Products;
+using Application.Models;
 
 namespace Application.Interfaces;
 public interface IProductService
 {
-    Task<List<ProductItemDto>> GetProductsAsync();
-
-    Task<List<ProductItemDto>> GetProductsByCategoryAsync(int categoryId);
+    Task<PagedResult<ProductItemDto>> GetProductsAsync(ProductFilterModel filter);
 }

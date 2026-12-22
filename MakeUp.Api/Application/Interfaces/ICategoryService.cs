@@ -9,6 +9,7 @@ public interface ICategoryService
 
     /// <returns>Категорія без дочірніх або null, якщо не знайдено.</returns>
     Task<CategoryModel?> GetCategoryByIdAsync(long id, CancellationToken cancellationToken = default);
+    Task<List<CategoryModel>> GetCategoryChildrenByIdAsync(long id, CancellationToken cancellationToken = default);
 
     /// <exception cref="InvalidOperationException">Slug зайнятий або батьківської категорії не існує.</exception>
     Task<CategoryModel> CreateCategoryAsync(CategoryCreateModel model, CancellationToken cancellationToken = default);

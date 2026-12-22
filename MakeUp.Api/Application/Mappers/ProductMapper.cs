@@ -1,4 +1,5 @@
 ﻿using Application.Models.Products;
+using Domain.Entities;
 using Domain.Entities.Product;
 using Riok.Mapperly.Abstractions;
 
@@ -36,5 +37,7 @@ public partial class ProductMapper
     }
 
     public List<ProductItemDto> MapProducts(ICollection<ProductEntity>? entities)
-        => entities == null ? [] : entities.Select(ProductEntityToProductModel).ToList();
+    {
+        return entities?.Select(ProductEntityToProductModel).ToList() ?? [];
+    }
 }

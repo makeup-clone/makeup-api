@@ -1,0 +1,82 @@
+[
+  {
+    "CategoryId": 1,
+    "ProductAttributeId": 1,
+    "Priority": 1
+  },
+  {
+    "CategoryId": 1,
+    "ProductAttributeId": 4,
+    "Priority": 2
+  },
+  {
+    "CategoryId": 1,
+    "ProductAttributeId": 2,
+    "Priority": 3
+  },
+  {
+    "CategoryId": 1,
+    "ProductAttributeId": 5,
+    "Priority": 4
+  },
+  {
+    "CategoryId": 1,
+    "ProductAttributeId": 6,
+    "Priority": 5
+  },
+  {
+    "CategoryId": 1,
+    "ProductAttributeId": 7,
+    "Priority": 6
+  },
+  {
+    "CategoryId": 1,
+    "ProductAttributeId": 1,
+    "Priority": 1
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 1,
+    "Priority": 1
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 8,
+    "Priority": 2
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 2,
+    "Priority": 3
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 3,
+    "Priority": 4
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 9,
+    "Priority": 5
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 10,
+    "Priority": 6
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 11,
+    "Priority": 7
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 12,
+    "Priority": 8
+  },
+  {
+    "CategoryId": 2,
+    "ProductAttributeId": 13,
+    "Priority": 9
+  }
+]
