@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Identity;
 using Domain.Entities.Product;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,6 +7,10 @@ namespace Application.Interfaces;
 
 public interface IAppDbContext
 {
+    DbSet<UserEntity> Users { get; }
+    DbSet<RoleEntity> Roles { get; }
+    DbSet<UserRoleEntity> UserRoles { get; }
+    DbSet<UserLoginEntity> UserLogins { get; }
     DbSet<CategoryEntity> Categories { get; }
     DbSet<ProductEntity> Products { get; }
     DbSet<BrandEntity> Brands { get; }
