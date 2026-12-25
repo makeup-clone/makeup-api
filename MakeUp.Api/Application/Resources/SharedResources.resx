@@ -420,4 +420,16 @@
   <data name="TestImage_UploadedWebpSuccess" xml:space="preserve">
     <value>Зображення успішно завантажено та збережено у форматі WebP.</value>
   </data>
+  <data name="Validation_AdminUsers_InvalidSortBy" xml:space="preserve">
+    <value>Обрано некоректне поле для сортування.</value>
+  </data>
+  <data name="Validation_AdminUsers_PageMustBePositive" xml:space="preserve">
+    <value>Номер сторінки повинен бути більшим або дорівнювати 1.</value>
+  </data>
+  <data name="Validation_AdminUsers_PageSizeRange" xml:space="preserve">
+    <value>Розмір сторінки повинен бути в межах від {0} до {1}.</value>
+  </data>
+  <data name="Validation_AdminUsers_SearchMaxLength" xml:space="preserve">
+    <value>Пошуковий запит не може перевищувати {0} символів.</value>
+  </data>
 </root>
