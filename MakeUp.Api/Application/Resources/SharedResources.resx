@@ -421,15 +421,27 @@
     <value>Зображення успішно завантажено та збережено у форматі WebP.</value>
   </data>
   <data name="Validation_AdminUsers_InvalidSortBy" xml:space="preserve">
-    <value>Обрано некоректне поле для сортування.</value>
+    <value>Обрано некоректний параметр сортування.</value>
   </data>
   <data name="Validation_AdminUsers_PageMustBePositive" xml:space="preserve">
-    <value>Номер сторінки повинен бути більшим або дорівнювати 1.</value>
+    <value>Номер сторінки має бути не менше {0}.</value>
   </data>
   <data name="Validation_AdminUsers_PageSizeRange" xml:space="preserve">
-    <value>Розмір сторінки повинен бути в межах від {0} до {1}.</value>
+    <value>Розмір сторінки має бути в межах від {0} до {1}.</value>
   </data>
-  <data name="Validation_AdminUsers_SearchMaxLength" xml:space="preserve">
+  <data name="Validation_AdminUsers_ProviderEmpty" xml:space="preserve">
+    <value>Назва провайдера не може бути порожньою.</value>
+  </data>
+  <data name="Validation_AdminUsers_ProviderMaxLength" xml:space="preserve">
+    <value>Назва провайдера не може перевищувати {0} символів.</value>
+  </data>
+  <data name="Validation_AdminUsers_RoleEmpty" xml:space="preserve">
+    <value>Назва ролі не може бути порожньою.</value>
+  </data>
+  <data name="Validation_AdminUsers_RoleMaxLength" xml:space="preserve">
+    <value>Назва ролі не може перевищувати {0} символів.</value>
+  </data>
+  <data name="Validation_AdminUsers_SearchMaxLength1" xml:space="preserve">
     <value>Пошуковий запит не може перевищувати {0} символів.</value>
   </data>
 </root>

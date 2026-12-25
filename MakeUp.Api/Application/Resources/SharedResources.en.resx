@@ -421,15 +421,27 @@
     <value>Image uploaded and saved in WebP format successfully.</value>
   </data>
   <data name="Validation_AdminUsers_InvalidSortBy" xml:space="preserve">
-    <value>Invalid sort field selected.</value>
+    <value>Invalid sort option selected.</value>
   </data>
   <data name="Validation_AdminUsers_PageMustBePositive" xml:space="preserve">
-    <value>Page number must be greater than or equal to 1.</value>
+    <value>Page number must be at least {0}.</value>
   </data>
   <data name="Validation_AdminUsers_PageSizeRange" xml:space="preserve">
     <value>Page size must be between {0} and {1}.</value>
   </data>
-  <data name="Validation_AdminUsers_SearchMaxLength" xml:space="preserve">
-    <value>Search query cannot exceed {0} characters.</value>
+  <data name="Validation_AdminUsers_ProviderEmpty" xml:space="preserve">
+    <value>Provider name cannot be empty.</value>
+  </data>
+  <data name="Validation_AdminUsers_ProviderMaxLength" xml:space="preserve">
+    <value>Provider name must not exceed {0} characters.</value>
+  </data>
+  <data name="Validation_AdminUsers_RoleEmpty" xml:space="preserve">
+    <value>Role name cannot be empty.</value>
+  </data>
+  <data name="Validation_AdminUsers_RoleMaxLength" xml:space="preserve">
+    <value>Role name must not exceed {0} characters.</value>
+  </data>
+  <data name="Validation_AdminUsers_SearchMaxLength1" xml:space="preserve">
+    <value>Search query must not exceed {0} characters.</value>
   </data>
 </root>
