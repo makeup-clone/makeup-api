@@ -20,16 +20,9 @@ namespace MakeUp.Api.Controllers
         [FromQuery] AdminUserFilterModel filter,
         CancellationToken cancellationToken)
         {
-            var validationResult = await validator.ValidateAsync(filter, cancellationToken);
-            if (!validationResult.IsValid)
-            {
-                foreach (var error in validationResult.Errors)
-                {
-                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
-                }
-
-                return ValidationProblem(ModelState);
-            }
+            var validation = await validator.ValidateAsync(filter, cancellationToken);
+            if(!validation.IsValid)
+                return ValidationProblem(new ValidationProblemDetails(validation.ToDictionary()));
 
             var result = await adminUserService.GetUsersAsync(filter, cancellationToken);
             return Ok(result);
